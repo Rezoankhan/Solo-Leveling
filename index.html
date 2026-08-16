@@ -19,17 +19,15 @@
             --text-main: #e0e0e0;
             --text-muted: #666;
             --border-color: #222;
-
-            /* Rank difficulty colors */
-            --rank-1: #00cc44;      /* easy green */
+            --rank-1: #00cc44;
             --rank-1-glow: rgba(0,204,68,0.35);
-            --rank-2: #38bdf8;      /* sky blue */
+            --rank-2: #38bdf8;
             --rank-2-glow: rgba(56,189,248,0.35);
-            --rank-3: #f5c400;      /* yellow */
+            --rank-3: #f5c400;
             --rank-3-glow: rgba(245,196,0,0.35);
-            --rank-4: #b87333;      /* brown */
+            --rank-4: #b87333;
             --rank-4-glow: rgba(184,115,51,0.35);
-            --rank-5: #ff2a2a;      /* red */
+            --rank-5: #ff2a2a;
             --rank-5-glow: rgba(255,42,42,0.35);
         }
 
@@ -37,19 +35,17 @@
         body { background:var(--bg-color); color:var(--text-main); display:flex; justify-content:center; }
         #app { width:100%; max-width:500px; min-height:100vh; padding:15px; display:flex; flex-direction:column; gap:15px; }
 
-        /* ── Header ── */
         header { display:flex; align-items:center; justify-content:center; padding:5px 0 10px; border-bottom:1px solid var(--sys-blue); box-shadow:0 4px 15px -5px var(--sys-blue-glow); position:relative; }
         h1 { font-size:26px; color:var(--sys-blue); text-transform:uppercase; letter-spacing:4px; text-shadow:0 0 10px var(--sys-blue-glow); }
 
         #menu-btn { position:absolute; left:0; top:50%; transform:translateY(-50%); background:transparent; border:none; cursor:pointer; padding:6px 8px; display:flex; flex-direction:column; gap:4px; align-items:center; }
         #menu-btn span { display:block; width:5px; height:5px; background:var(--sys-blue); border-radius:50%; box-shadow:0 0 4px var(--sys-blue); }
-        #menu-dropdown { display:none; position:absolute; top:calc(100% + 4px); left:0; background:#111; border:1px solid var(--sys-blue); z-index:200; min-width:180px; box-shadow:0 0 20px var(--sys-blue-glow); margin-top:6px; }
+        #menu-dropdown { display:none; position:absolute; top:calc(100% + 10px); left:0; background:#111; border:1px solid var(--sys-blue); z-index:200; min-width:180px; box-shadow:0 0 20px var(--sys-blue-glow); }
         #menu-dropdown.open { display:block; }
         .menu-item { padding:13px 18px; cursor:pointer; font-size:15px; font-weight:bold; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid #1a1a1a; letter-spacing:1px; }
         .menu-item:last-child { border-bottom:none; }
         .menu-item:hover { color:var(--sys-blue); background:rgba(0,229,255,0.05); }
 
-        /* ── Cards ── */
         .card { background:var(--panel-bg); border:1px solid var(--border-color); border-radius:4px; padding:12px; position:relative; }
         .card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--sys-blue); box-shadow:0 0 10px var(--sys-blue); }
         .card.rival-card::before { background:var(--sys-red); box-shadow:0 0 10px var(--sys-red); }
@@ -65,12 +61,10 @@
         .stat-value { font-size:16px; font-weight:700; color:var(--sys-blue); }
         .stat-label { font-size:10px; color:var(--text-muted); }
 
-        /* ── END DAY ── */
         .day-end-btn { width:100%; padding:8px 0; background:transparent; border:1px solid var(--sys-blue); color:var(--sys-blue); font-size:13px; font-weight:bold; text-transform:uppercase; cursor:pointer; letter-spacing:3px; transition:background 0.15s; }
         .day-end-btn:hover { background:rgba(0,229,255,0.08); }
         .day-end-btn:active { background:var(--sys-blue); color:#000; }
 
-        /* ── Nav ── */
         .nav-tabs { display:flex; gap:10px; }
         .nav-tab { flex:1; padding:12px; background:transparent; border:1px solid #333; color:var(--text-muted); font-size:16px; font-weight:bold; text-transform:uppercase; cursor:pointer; text-align:center; transition:0.2s; }
         .nav-tab.active { border-color:var(--sys-blue); color:var(--sys-blue); background:rgba(0,229,255,0.1); box-shadow:0 0 10px var(--sys-blue-glow) inset; }
@@ -81,21 +75,17 @@
         .sub-tab { flex:1; padding:10px; background:#0a0a0a; border:1px solid #333; color:var(--text-muted); cursor:pointer; font-weight:bold; text-transform:uppercase; font-size:14px; }
         .sub-tab.active { border-color:var(--sys-blue); color:var(--sys-blue); }
 
-        /* ── Pages ── */
         .page { display:none; }
         .page.active { display:flex; flex-direction:column; gap:15px; }
         .view-container { display:none; }
         .view-container.active { display:block; }
 
-        /* ── Forms ── */
         .quest-form { display:flex; flex-direction:column; gap:10px; margin-bottom:15px; background:#111; padding:12px; border:1px solid #222; }
         input[type="text"], input[type="number"], select { width:100%; padding:10px; background:#050505; border:1px solid #333; color:white; font-size:15px; outline:none; font-family:'Rajdhani',sans-serif; }
         input[type="text"]:focus, input[type="number"]:focus, select:focus { border-color:var(--sys-blue); box-shadow:0 0 5px var(--sys-blue-glow); }
 
         .diff-selector { display:flex; gap:5px; }
         .diff-btn { flex:1; padding:8px 0; background:#050505; border:1px solid #333; color:var(--text-muted); cursor:pointer; text-align:center; font-weight:bold; font-family:'Rajdhani',sans-serif; transition:0.15s; }
-
-        /* Rank color active states for diff buttons */
         .diff-btn[data-rank="1"].active { background:rgba(0,204,68,0.12);    border-color:var(--rank-1); color:var(--rank-1); }
         .diff-btn[data-rank="2"].active { background:rgba(56,189,248,0.12);  border-color:var(--rank-2); color:var(--rank-2); }
         .diff-btn[data-rank="3"].active { background:rgba(245,196,0,0.12);   border-color:var(--rank-3); color:var(--rank-3); }
@@ -105,28 +95,21 @@
         .add-btn { padding:12px; background:transparent; border:1px solid var(--sys-blue); color:var(--sys-blue); font-size:15px; font-weight:bold; text-transform:uppercase; cursor:pointer; font-family:'Rajdhani',sans-serif; }
         .add-btn:active { background:var(--sys-blue); color:#000; }
 
-        /* ── Quest items — rank-colored borders ── */
         .quest-list { display:flex; flex-direction:column; gap:8px; }
         .quest-item { background:#0a0a0a; border:1px solid #333; padding:12px; display:flex; flex-direction:column; gap:8px; }
         .quest-item.dragging  { opacity:0.4; border-style:dashed; }
         .quest-item.drag-over { border-color:var(--sys-gold) !important; box-shadow:0 0 8px rgba(255,183,0,0.4); }
         .quest-item.completed { opacity:0.75; }
-
-        /* Per-rank border colors */
         .quest-item[data-diff="1"] { border-color:var(--rank-1); box-shadow:0 0 6px var(--rank-1-glow) inset; }
         .quest-item[data-diff="2"] { border-color:var(--rank-2); box-shadow:0 0 6px var(--rank-2-glow) inset; }
         .quest-item[data-diff="3"] { border-color:var(--rank-3); box-shadow:0 0 6px var(--rank-3-glow) inset; }
         .quest-item[data-diff="4"] { border-color:var(--rank-4); box-shadow:0 0 6px var(--rank-4-glow) inset; }
         .quest-item[data-diff="5"] { border-color:var(--rank-5); box-shadow:0 0 6px var(--rank-5-glow) inset; }
-
-        /* Completed overrides border to gold */
         .quest-item.completed { border-color:var(--sys-green) !important; box-shadow:none !important; }
 
         .quest-top-row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
         .quest-info { display:flex; flex-direction:column; flex-grow:1; }
         .quest-title { font-size:16px; font-weight:bold; color:white; margin-bottom:2px; }
-
-        /* Meta color per rank */
         .quest-meta { font-size:12px; font-weight:bold; }
         .quest-item[data-diff="1"] .quest-meta { color:var(--rank-1); }
         .quest-item[data-diff="2"] .quest-meta { color:var(--rank-2); }
@@ -138,21 +121,17 @@
         .quest-actions { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
         .btn { padding:8px 10px; background:transparent; border:1px solid #444; color:#888; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Rajdhani',sans-serif; white-space:nowrap; }
         .btn:active { filter:brightness(1.4); }
-
-        /* Complete button color per rank */
         .quest-item[data-diff="1"] .btn-complete { border-color:var(--rank-1); color:var(--rank-1); }
         .quest-item[data-diff="2"] .btn-complete { border-color:var(--rank-2); color:var(--rank-2); }
         .quest-item[data-diff="3"] .btn-complete { border-color:var(--rank-3); color:var(--rank-3); }
         .quest-item[data-diff="4"] .btn-complete { border-color:var(--rank-4); color:var(--rank-4); }
         .quest-item[data-diff="5"] .btn-complete { border-color:var(--rank-5); color:var(--rank-5); }
         .quest-item.completed .btn-complete { border-color:var(--sys-gold); color:var(--sys-gold); }
-
         .btn-edit   { border-color:#555; color:#aaa; }
         .btn-move   { border-color:#444; color:#666; cursor:grab; font-size:16px; padding:8px; }
         .btn-move:active { cursor:grabbing; }
         .btn-delete { border-color:#333; color:#555; }
 
-        /* ── Edit panel ── */
         .edit-panel { display:none; flex-direction:column; gap:8px; background:#050505; border-top:1px solid #333; padding-top:10px; }
         .edit-panel.open { display:flex; }
         .edit-panel input, .edit-panel select { font-size:14px; padding:8px; }
@@ -167,7 +146,6 @@
         .edit-diff-btn[data-rank="4"].active { background:rgba(184,115,51,0.12); border-color:var(--rank-4); color:var(--rank-4); }
         .edit-diff-btn[data-rank="5"].active { background:rgba(255,42,42,0.12);  border-color:var(--rank-5); color:var(--rank-5); }
 
-        /* ── Settings ── */
         .settings-back { display:flex; align-items:center; gap:10px; cursor:pointer; color:var(--sys-blue); font-size:15px; font-weight:bold; text-transform:uppercase; padding-bottom:10px; border-bottom:1px solid #222; }
         .settings-back:hover { opacity:0.8; }
         .settings-section-title { font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; }
@@ -176,7 +154,6 @@
         .color-swatch.active { border-color:white; }
         .color-swatch:hover  { border-color:rgba(255,255,255,0.5); }
 
-        /* ── Calculators ── */
         .calc-header { display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #222; }
         .calc-header-left { display:flex; align-items:center; gap:12px; }
         .calc-back { background:transparent; border:none; color:var(--sys-blue); font-size:20px; cursor:pointer; padding:0; font-family:'Rajdhani',sans-serif; font-weight:bold; }
@@ -216,7 +193,6 @@
         .tx-del { background:transparent; border:none; color:#444; cursor:pointer; font-size:16px; padding:2px 6px; font-family:'Rajdhani',sans-serif; }
         .tx-del:hover { color:var(--sys-red); }
 
-        /* ── Modals ── */
         #sys-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000; }
         .modal-content { background:#050505; border:1px solid var(--sys-blue); padding:30px; text-align:center; box-shadow:0 0 20px var(--sys-blue-glow); max-width:90%; }
         .modal-title { color:var(--sys-blue); font-size:24px; margin-bottom:10px; text-transform:uppercase; }
@@ -243,7 +219,6 @@
 <body>
 <div id="app">
 
-    <!-- ══ PAGE: MAIN ══ -->
     <div class="page active" id="page-main">
         <header>
             <button id="menu-btn" onclick="toggleMenu(event)">
@@ -352,16 +327,14 @@
             </div>
             <div class="quest-list" id="routine-list"></div>
         </div>
-    </div><!-- /page-main -->
+    </div>
 
-    <!-- ══ PAGE: SETTINGS ══ -->
     <div class="page" id="page-settings">
         <div class="settings-back" onclick="openPage('page-main')">← Back</div>
         <div><div class="settings-section-title">Accent Color</div><div class="color-grid" id="accent-grid"></div></div>
         <div><div class="settings-section-title">Background Color</div><div class="color-grid" id="bg-grid"></div></div>
     </div>
 
-    <!-- ══ PAGE: CALCULATORS LIST ══ -->
     <div class="page" id="page-calc">
         <div class="calc-header">
             <div class="calc-header-left">
@@ -373,7 +346,6 @@
         <div class="folder-list" id="folder-list"></div>
     </div>
 
-    <!-- ══ PAGE: CALCULATOR DETAIL ══ -->
     <div class="page" id="page-calc-detail">
         <div class="calc-detail-header">
             <button class="calc-back" onclick="openPage('page-calc')">←</button>
@@ -393,48 +365,35 @@
         <div class="tx-list" id="tx-list"></div>
     </div>
 
-</div><!-- /app -->
+</div>
 
 <div id="sys-modal"><div class="modal-content"><div class="modal-title">[ System Message ]</div><div id="modal-text"></div><button class="modal-close" onclick="closeModal()">Confirm</button></div></div>
 <div id="confirm-modal"><div class="confirm-content"><div class="confirm-text" id="confirm-text"></div><div class="confirm-btns"><button class="confirm-yes" id="confirm-yes-btn">Confirm</button><button class="confirm-no" onclick="closeConfirm()">Cancel</button></div></div></div>
 <div id="input-modal"><div class="input-modal-content"><div class="input-modal-title" id="input-modal-title">Name</div><input type="text" id="input-modal-field" autocomplete="off"><div class="input-modal-btns"><button class="input-modal-ok" id="input-modal-ok">OK</button><button class="input-modal-cancel" onclick="closeInputModal()">Cancel</button></div></div></div>
 
 <script>
-// ════════════════════════════════════════════════════════
-//  CONSTANTS
-// ════════════════════════════════════════════════════════
-const DIFF_REWARDS  = {1:{xp:15,stat:1},2:{xp:35,stat:2},3:{xp:75,stat:3},4:{xp:150,stat:5},5:{xp:400,stat:10}};
-const DIFF_LABELS   = {1:'Rank 1',2:'Rank 2',3:'Rank 3',4:'Rank 4',5:'BOSS'};
-const STAT_LABELS   = {str:'STR',int:'INT',hlt:'HLT',dis:'DIS','$':'$',cha:'CHA'};
-
-const RANK_COLORS = {
-    1:'var(--rank-1)', 2:'var(--rank-2)', 3:'var(--rank-3)',
-    4:'var(--rank-4)', 5:'var(--rank-5)'
-};
+// ── CONSTANTS ─────────────────────────────────────────────────
+const DIFF_REWARDS = {1:{xp:25,stat:1},2:{xp:45,stat:2},3:{xp:100,stat:3},4:{xp:200,stat:5},5:{xp:400,stat:8}};
+const DIFF_LABELS  = {1:'Rank 1',2:'Rank 2',3:'Rank 3',4:'Rank 4',5:'BOSS'};
+const STAT_LABELS  = {str:'STR',int:'INT',hlt:'HLT',dis:'DIS','$':'$',cha:'CHA'};
 
 const ACCENT_COLORS = [
-    {name:'Cyan',    hex:'#00e5ff'},{name:'Lime',    hex:'#aaff00'},
-    {name:'Green',   hex:'#00ff88'},{name:'Mint',    hex:'#00ffcc'},
-    {name:'Sky',     hex:'#38bdf8'},{name:'Blue',    hex:'#3b82f6'},
-    {name:'Indigo',  hex:'#818cf8'},{name:'Violet',  hex:'#a78bfa'},
-    {name:'Purple',  hex:'#c084fc'},{name:'Pink',    hex:'#f472b6'},
-    {name:'Rose',    hex:'#fb7185'},{name:'Red',     hex:'#ff2a2a'},
-    {name:'Orange',  hex:'#ff8c00'},{name:'Amber',   hex:'#ffb700'},
-    {name:'Yellow',  hex:'#fde047'},{name:'White',   hex:'#e0e0e0'},
-    {name:'Silver',  hex:'#94a3b8'},{name:'Teal',    hex:'#2dd4bf'},
-    {name:'Emerald', hex:'#34d399'},{name:'Gold',    hex:'#ffd700'},
+    {name:'Cyan',hex:'#00e5ff'},{name:'Lime',hex:'#aaff00'},{name:'Green',hex:'#00ff88'},
+    {name:'Mint',hex:'#00ffcc'},{name:'Sky',hex:'#38bdf8'},{name:'Blue',hex:'#3b82f6'},
+    {name:'Indigo',hex:'#818cf8'},{name:'Violet',hex:'#a78bfa'},{name:'Purple',hex:'#c084fc'},
+    {name:'Pink',hex:'#f472b6'},{name:'Rose',hex:'#fb7185'},{name:'Red',hex:'#ff2a2a'},
+    {name:'Orange',hex:'#ff8c00'},{name:'Amber',hex:'#ffb700'},{name:'Yellow',hex:'#fde047'},
+    {name:'White',hex:'#e0e0e0'},{name:'Silver',hex:'#94a3b8'},{name:'Teal',hex:'#2dd4bf'},
+    {name:'Emerald',hex:'#34d399'},{name:'Gold',hex:'#ffd700'},
 ];
 const BG_COLORS = [
-    {name:'Black',       hex:'#050505'},{name:'Obsidian',   hex:'#0a0a0a'},
-    {name:'Charcoal',    hex:'#111111'},{name:'Dark Grey',  hex:'#1a1a1a'},
-    {name:'Slate',       hex:'#0f172a'},{name:'Navy',       hex:'#0d1b2a'},
-    {name:'Deep Blue',   hex:'#050d1a'},{name:'Midnight',   hex:'#0a0a1a'},
-    {name:'Dark Teal',   hex:'#061414'},{name:'Dark Green', hex:'#060f06'},
-    {name:'Forest',      hex:'#0a150a'},{name:'Dark Purple',hex:'#0d0614'},
-    {name:'Plum',        hex:'#120812'},{name:'Dark Red',   hex:'#150505'},
-    {name:'Espresso',    hex:'#100a05'},{name:'Dark Brown', hex:'#0f0b07'},
-    {name:'Warm Dark',   hex:'#111008'},{name:'Iron',       hex:'#0d0d0f'},
-    {name:'Void',        hex:'#000000'},{name:'Dark Sand',  hex:'#0e0d0a'},
+    {name:'Black',hex:'#050505'},{name:'Obsidian',hex:'#0a0a0a'},{name:'Charcoal',hex:'#111111'},
+    {name:'Dark Grey',hex:'#1a1a1a'},{name:'Slate',hex:'#0f172a'},{name:'Navy',hex:'#0d1b2a'},
+    {name:'Deep Blue',hex:'#050d1a'},{name:'Midnight',hex:'#0a0a1a'},{name:'Dark Teal',hex:'#061414'},
+    {name:'Dark Green',hex:'#060f06'},{name:'Forest',hex:'#0a150a'},{name:'Dark Purple',hex:'#0d0614'},
+    {name:'Plum',hex:'#120812'},{name:'Dark Red',hex:'#150505'},{name:'Espresso',hex:'#100a05'},
+    {name:'Dark Brown',hex:'#0f0b07'},{name:'Warm Dark',hex:'#111008'},{name:'Iron',hex:'#0d0d0f'},
+    {name:'Void',hex:'#000000'},{name:'Dark Sand',hex:'#0e0d0a'},
 ];
 
 const MEN_LIST = [
@@ -463,91 +422,53 @@ const MEN_LIST = [
     "Homelander","Superman","Thor","Hulk","Kratos",
     "Asura","Vegeta","Broly","Goku","Beerus","Saitama"
 ];
-function getComparison(lvl) {
-    if (lvl===500) return "Elon Musk";
-    if (lvl>=121)  return "a literal Deity";
-    return MEN_LIST[lvl] || "an unknown challenger";
+function getComparison(lvl){if(lvl===500)return "Elon Musk";if(lvl>=121)return "a literal Deity";return MEN_LIST[lvl]||"an unknown challenger";}
+
+// ── XP FORMULA ────────────────────────────────────────────────
+function getXpNeeded(lvl){
+    const tier=Math.floor((lvl-1)/100);
+    const stepSize=20+tier*10;
+    const posInTier=((lvl-1)%100);
+    let xpAtTierStart=100;
+    for(let t=0;t<tier;t++){const s=20+t*10;xpAtTierStart=xpAtTierStart+99*s+10;}
+    return xpAtTierStart+posInTier*stepSize;
 }
 
-// ════════════════════════════════════════════════════════
-//  XP FORMULA  — linear steps, tier increment every 100 levels
-//  Levels 1-100:   each level costs prev + 20   (start 100)
-//  Levels 101-200: each level costs prev + 30
-//  Levels 201-300: each level costs prev + 40   ... etc.
-// ════════════════════════════════════════════════════════
-function getXpNeeded(lvl) {
-    // XP required to complete level `lvl` (i.e. go from lvl → lvl+1)
-    // Level 1 costs 100. Each step adds `stepSize` more than the previous level.
-    // stepSize = 20 for lvl 1-100, 30 for 101-200, 40 for 201-300 ...
-    const tier     = Math.floor((lvl - 1) / 100); // 0-based tier
-    const stepSize = 20 + tier * 10;              // 20, 30, 40 ...
-    const posInTier = ((lvl - 1) % 100);          // 0-99 within tier
-
-    // XP at start of this tier (= cost of the first level of this tier)
-    // We need to sum up where we are at the beginning of each tier
-    let xpAtTierStart = 100; // level 1 baseline
-    for (let t = 0; t < tier; t++) {
-        const s = 20 + t * 10;
-        // last level of tier t costs: xpAtTierStart + 99 * s
-        xpAtTierStart = xpAtTierStart + 99 * s + 10; // +10 = jump to next tier's step
-    }
-    return xpAtTierStart + posInTier * stepSize;
-}
-
-// ════════════════════════════════════════════════════════
-//  STATE
-// ════════════════════════════════════════════════════════
-let data = {
-    player:    {level:1, xp:0, stats:{str:10,int:10,hlt:10,dis:10,'$':10,cha:10}},
-    rival:     {level:1, xp:0},
-    quests:    [],
-    routines:  [],
-    folders:   [],
-    theme:     {accentIdx:0, bgIdx:0},
-    lastLogin: Date.now()
+// ── STATE ─────────────────────────────────────────────────────
+let data={
+    player:{level:1,xp:0,stats:{str:10,int:10,hlt:10,dis:10,'$':10,cha:10}},
+    rival:{level:1,xp:0},
+    quests:[],routines:[],folders:[],
+    theme:{accentIdx:0,bgIdx:0},
+    lastLogin:Date.now()
 };
-let activeTab='adhoc', activeDay=new Date().getDay(), activeRoutineType='general';
-let adhocDiff=1, routineDiff=1, dragSrcId=null, activeFolderId=null;
+let activeTab='adhoc',activeDay=new Date().getDay(),activeRoutineType='general';
+let adhocDiff=1,routineDiff=1,dragSrcId=null,activeFolderId=null;
 
-// ════════════════════════════════════════════════════════
-//  INIT
-// ════════════════════════════════════════════════════════
-function init() {
-    const saved = localStorage.getItem('soloLifeRpgV4');
-    if (saved) {
-        const parsed = JSON.parse(saved);
-        data = Object.assign(data, parsed);
-        if (!data.player.stats) data.player.stats={str:10,int:10,hlt:10,dis:10,'$':10,cha:10};
-        if (data.player.stats.sta!==undefined){data.player.stats['$']=data.player.stats.sta;delete data.player.stats.sta;}
-        if (data.player.stats.vit!==undefined){data.player.stats.hlt=data.player.stats.vit;delete data.player.stats.vit;}
-        if (!data.routines) data.routines=[];
-        if (!data.folders)  data.folders=[];
-        if (!data.theme)    data.theme={accentIdx:0,bgIdx:0};
-        data.routines.forEach(r=>{
-            if(r.stat==='sta') r.stat='$';
-            if(r.stat==='vit') r.stat='hlt';
-            if(r.order===undefined) r.order=0;
-        });
+// ── INIT ──────────────────────────────────────────────────────
+function init(){
+    const saved=localStorage.getItem('soloLifeRpgV4');
+    if(saved){
+        const parsed=JSON.parse(saved);
+        data=Object.assign(data,parsed);
+        if(!data.player.stats) data.player.stats={str:10,int:10,hlt:10,dis:10,'$':10,cha:10};
+        if(data.player.stats.sta!==undefined){data.player.stats['$']=data.player.stats.sta;delete data.player.stats.sta;}
+        if(data.player.stats.vit!==undefined){data.player.stats.hlt=data.player.stats.vit;delete data.player.stats.vit;}
+        if(!data.routines) data.routines=[];
+        if(!data.folders)  data.folders=[];
+        if(!data.theme)    data.theme={accentIdx:0,bgIdx:0};
+        data.routines.forEach(r=>{if(r.stat==='sta')r.stat='$';if(r.stat==='vit')r.stat='hlt';if(r.order===undefined)r.order=0;});
         calcOffline();
     }
-    applyTheme();
-    buildSettingsPage();
-    switchDay(activeDay);
-    updateUI();
-    renderAll();
-
+    applyTheme();buildSettingsPage();switchDay(activeDay);updateUI();renderAll();
     let _saveTick=0;
     setInterval(()=>{
-        data.rival.xp += 0.015+(data.rival.level*0.001);
-        checkLevelUps(false);
-        updateUI();
-        _saveTick++;
-        if(_saveTick>=30){saveData();_saveTick=0;}
+        data.rival.xp+=0.015+(data.rival.level*0.001);
+        checkLevelUps(false);updateUI();
+        _saveTick++;if(_saveTick>=30){saveData();_saveTick=0;}
     },1000);
-
     document.addEventListener('click',e=>{
-        const dd=document.getElementById('menu-dropdown');
-        const btn=document.getElementById('menu-btn');
+        const dd=document.getElementById('menu-dropdown'),btn=document.getElementById('menu-btn');
         if(!btn.contains(e.target)&&!dd.contains(e.target)) dd.classList.remove('open');
     });
 }
@@ -569,12 +490,10 @@ function calcOffline(){
     data.lastLogin=now;
 }
 
-// ════════════════════════════════════════════════════════
-//  THEME
-// ════════════════════════════════════════════════════════
+// ── THEME ─────────────────────────────────────────────────────
 function applyTheme(){
     const acc=ACCENT_COLORS[data.theme.accentIdx]||ACCENT_COLORS[0];
-    const bg =BG_COLORS[data.theme.bgIdx]||BG_COLORS[0];
+    const bg=BG_COLORS[data.theme.bgIdx]||BG_COLORS[0];
     const r=document.documentElement.style;
     r.setProperty('--sys-blue',acc.hex);
     r.setProperty('--sys-blue-glow',hexToRgba(acc.hex,0.4));
@@ -585,32 +504,19 @@ function applyTheme(){
 }
 function hexToRgba(hex,a){const rv=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgba(${rv},${g},${b},${a})`;}
 function shiftHex(hex,amt){let rv=Math.min(255,parseInt(hex.slice(1,3),16)+amt),g=Math.min(255,parseInt(hex.slice(3,5),16)+amt),b=Math.min(255,parseInt(hex.slice(5,7),16)+amt);return '#'+[rv,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
-
 function buildSettingsPage(){
-    const ag=document.getElementById('accent-grid'), bg=document.getElementById('bg-grid');
-    ag.innerHTML=''; bg.innerHTML='';
+    const ag=document.getElementById('accent-grid'),bg=document.getElementById('bg-grid');
+    ag.innerHTML='';bg.innerHTML='';
     ACCENT_COLORS.forEach((c,i)=>{const el=document.createElement('div');el.className='color-swatch'+(i===data.theme.accentIdx?' active':'');el.style.background=c.hex;el.title=c.name;el.onclick=()=>{data.theme.accentIdx=i;saveData();applyTheme();buildSettingsPage();};ag.appendChild(el);});
     BG_COLORS.forEach((c,i)=>{const el=document.createElement('div');el.className='color-swatch'+(i===data.theme.bgIdx?' active':'');el.style.background=c.hex;if(i===0)el.style.border='2px solid #333';el.title=c.name;el.onclick=()=>{data.theme.bgIdx=i;saveData();applyTheme();buildSettingsPage();};bg.appendChild(el);});
 }
 
-// ════════════════════════════════════════════════════════
-//  PAGE NAV
-// ════════════════════════════════════════════════════════
-function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu-dropdown').classList.remove('open');if(id==='page-calc') renderFolderList();}
+// ── PAGE NAV ──────────────────────────────────────────────────
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu-dropdown').classList.remove('open');if(id==='page-calc')renderFolderList();}
 function toggleMenu(e){e.stopPropagation();document.getElementById('menu-dropdown').classList.toggle('open');}
 
-// ════════════════════════════════════════════════════════
-//  LEVEL / RANK
-// ════════════════════════════════════════════════════════
-function getRank(lvl){
-    if(lvl<20)  return "E-Class";
-    if(lvl<40)  return "D-Class";
-    if(lvl<60)  return "C-Class";
-    if(lvl<80)  return "B-Class";
-    if(lvl<100) return "A-Class";
-    if(lvl<200) return "S-Class";
-    return "God-Class";
-}
+// ── LEVEL / RANK ──────────────────────────────────────────────
+function getRank(lvl){if(lvl<20)return"E-Class";if(lvl<40)return"D-Class";if(lvl<60)return"C-Class";if(lvl<80)return"B-Class";if(lvl<100)return"A-Class";if(lvl<200)return"S-Class";return"God-Class";}
 function isToday(ts){if(!ts)return false;const t=new Date(ts),n=new Date();return t.getDate()===n.getDate()&&t.getMonth()===n.getMonth()&&t.getFullYear()===n.getFullYear();}
 
 function updateUI(){
@@ -618,31 +524,29 @@ function updateUI(){
     document.getElementById('player-level').innerText=data.player.level;
     const rankEl=document.getElementById('player-rank'),rank=getRank(data.player.level);
     rankEl.innerText=rank;
-    rankEl.style.color     =rank==="God-Class"?"var(--sys-gold)":"var(--sys-blue)";
+    rankEl.style.color=rank==="God-Class"?"var(--sys-gold)":"var(--sys-blue)";
     rankEl.style.textShadow=rank==="God-Class"?"0 0 8px var(--sys-gold)":"none";
-    document.getElementById('player-xp').innerText       =Math.floor(data.player.xp);
+    document.getElementById('player-xp').innerText=Math.floor(data.player.xp);
     document.getElementById('player-xp-needed').innerText=pReq;
-    document.getElementById('player-xp-bar').style.width =`${Math.min((data.player.xp/pReq)*100,100)}%`;
+    document.getElementById('player-xp-bar').style.width=`${Math.min((data.player.xp/pReq)*100,100)}%`;
     Object.keys(data.player.stats).forEach(s=>{const el=document.getElementById(`stat-${s}`);if(el)el.innerText=data.player.stats[s];});
     const rReq=getXpNeeded(data.rival.level);
-    document.getElementById('rival-level').innerText    =data.rival.level;
+    document.getElementById('rival-level').innerText=data.rival.level;
     document.getElementById('rival-xp-bar').style.width=`${Math.min((data.rival.xp/rReq)*100,100)}%`;
 }
 
 function checkLevelUps(show=true){
     let oldLevel=data.player.level,pLeveled=false;
     while(data.player.xp>=getXpNeeded(data.player.level)){data.player.xp-=getXpNeeded(data.player.level);data.player.level++;pLeveled=true;}
-    while(data.rival.xp >=getXpNeeded(data.rival.level)) {data.rival.xp -=getXpNeeded(data.rival.level); data.rival.level++;}
+    while(data.rival.xp>=getXpNeeded(data.rival.level)){data.rival.xp-=getXpNeeded(data.rival.level);data.rival.level++;}
     if(pLeveled&&show){
         const oldRank=getRank(oldLevel),newRank=getRank(data.player.level);
-        if(oldRank!==newRank) showModal(`LEVEL UP!\n\nYou are now a ${newRank} Hunter!`,false);
+        if(oldRank!==newRank)showModal(`LEVEL UP!\n\nYou are now a ${newRank} Hunter!`,false);
         else{let msg=`LEVEL UP!\nYou are now Level ${data.player.level}.`;if(Math.random()>0.4)msg+=`\n\nYou are better than ${getComparison(data.player.level)} now.`;showModal(msg,false);}
     }
 }
 
-// ════════════════════════════════════════════════════════
-//  REWARDS
-// ════════════════════════════════════════════════════════
+// ── REWARDS ───────────────────────────────────────────────────
 function applyReward(diff,stat){const r=DIFF_REWARDS[diff];data.player.xp+=r.xp;data.player.stats[stat]=(data.player.stats[stat]||10)+r.stat;checkLevelUps(true);saveData();updateUI();}
 function removeReward(diff,stat){
     const r=DIFF_REWARDS[diff];
@@ -651,9 +555,7 @@ function removeReward(diff,stat){
     while(data.player.xp<0){if(data.player.level<=1){data.player.xp=0;break;}data.player.level--;data.player.xp+=getXpNeeded(data.player.level);}
 }
 
-// ════════════════════════════════════════════════════════
-//  END DAY
-// ════════════════════════════════════════════════════════
+// ── END DAY ───────────────────────────────────────────────────
 function endDay(){
     const today=new Date().getDay();
     const missed=data.routines.filter(r=>r.day===today&&r.type!=='workout'&&!isToday(r.lastCompleted));
@@ -661,41 +563,28 @@ function endDay(){
     missed.forEach(r=>{removeReward(r.diff,r.stat);const rw=DIFF_REWARDS[r.diff];lines.push(`✗ ${r.title}\n  -${rw.stat} ${STAT_LABELS[r.stat]||r.stat} | -${rw.xp} XP`);});
     data.routines.forEach(r=>{r.lastCompleted=null;});
     saveData();updateUI();renderAll();
-    if(!missed.length) showModal("Day complete!\n\nAll routines cleared.\nAll tasks reset for the next cycle.",false);
+    if(!missed.length)showModal("Day complete!\n\nAll routines cleared.\nAll tasks reset for the next cycle.",false);
     else showModal(`PENALTY APPLIED\n\n${missed.length} task(s) not completed:\n\n${lines.join('\n\n')}\n\n— All tasks reset for the next cycle.`,true);
 }
 
-// ════════════════════════════════════════════════════════
-//  TABS
-// ════════════════════════════════════════════════════════
+// ── TABS ──────────────────────────────────────────────────────
 function switchMainTab(tab){activeTab=tab;['adhoc','routine'].forEach(t=>{document.getElementById(`tab-${t}`).classList.toggle('active',t===tab);document.getElementById(`view-${t}`).classList.toggle('active',t===tab);});}
 function switchDay(d){activeDay=d;document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));document.getElementById(`day-${d}`).classList.add('active');renderRoutines();}
 function switchRoutineType(type){
     activeRoutineType=type;
     ['general','workout'].forEach(t=>document.getElementById(`sub-${t}`).classList.toggle('active',t===type));
     const isW=type==='workout';
-    document.getElementById('routine-stat').style.display          =isW?'none':'block';
+    document.getElementById('routine-stat').style.display=isW?'none':'block';
     document.getElementById('routine-workout-inputs').style.display=isW?'flex':'none';
-    document.getElementById('routine-diffs').style.display         =isW?'none':'flex';
+    document.getElementById('routine-diffs').style.display=isW?'none':'flex';
     renderRoutines();
 }
 
-// ════════════════════════════════════════════════════════
-//  DIFF SELECTORS
-// ════════════════════════════════════════════════════════
-function setDiff(ctx,val){
-    if(ctx==='adhoc'){adhocDiff=val;updateDiffBtns('adhoc-diffs',val);}
-    else             {routineDiff=val;updateDiffBtns('routine-diffs',val);}
-}
-function updateDiffBtns(id,val){
-    const btns=document.getElementById(id).children;
-    for(let b of btns) b.classList.remove('active');
-    btns[val-1].classList.add('active');
-}
+// ── DIFF ──────────────────────────────────────────────────────
+function setDiff(ctx,val){if(ctx==='adhoc'){adhocDiff=val;updateDiffBtns('adhoc-diffs',val);}else{routineDiff=val;updateDiffBtns('routine-diffs',val);}}
+function updateDiffBtns(id,val){const btns=document.getElementById(id).children;for(let b of btns)b.classList.remove('active');btns[val-1].classList.add('active');}
 
-// ════════════════════════════════════════════════════════
-//  AD-HOC
-// ════════════════════════════════════════════════════════
+// ── AD-HOC ────────────────────────────────────────────────────
 function addAdhocQuest(){
     const title=document.getElementById('adhoc-title').value.trim();
     if(!title)return alert("Task description required.");
@@ -706,9 +595,7 @@ function addAdhocQuest(){
 function completeAdhoc(id){const idx=data.quests.findIndex(q=>q.id===id);if(idx===-1)return;applyReward(data.quests[idx].diff,data.quests[idx].stat);data.quests.splice(idx,1);saveData();renderAdhoc();}
 function deleteAdhoc(id){data.quests=data.quests.filter(q=>q.id!==id);saveData();renderAdhoc();}
 
-// ════════════════════════════════════════════════════════
-//  ROUTINES
-// ════════════════════════════════════════════════════════
+// ── ROUTINES ──────────────────────────────────────────────────
 function addRoutine(){
     const title=document.getElementById('routine-title').value.trim();
     if(!title)return alert("Routine description required.");
@@ -762,9 +649,7 @@ function onDragEnd(){document.querySelectorAll('.quest-item').forEach(el=>{el.cl
 function onDrop(e,targetId){e.preventDefault();if(!dragSrcId||dragSrcId===targetId)return;const filtered=getSortedRoutines();const si=filtered.findIndex(r=>r.id===dragSrcId),ti=filtered.findIndex(r=>r.id===targetId);if(si===-1||ti===-1)return;const[moved]=filtered.splice(si,1);filtered.splice(ti,0,moved);filtered.forEach((r,i)=>{r.order=i;});saveData();renderRoutines();}
 function getSortedRoutines(){return data.routines.filter(r=>r.day===activeDay&&r.type===activeRoutineType).sort((a,b)=>(a.order??0)-(b.order??0));}
 
-// ════════════════════════════════════════════════════════
-//  RENDERING
-// ════════════════════════════════════════════════════════
+// ── RENDERING ─────────────────────────────────────────────────
 function renderAdhoc(){
     const list=document.getElementById('adhoc-list');
     if(!data.quests.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px 0;">No active instant quests.</div>';return;}
@@ -794,10 +679,9 @@ function renderRoutines(){
         const r=isW?null:DIFF_REWARDS[q.diff];
         const done=isToday(q.lastCompleted);
         let titleHtml=escHtml(q.title);
-        if(isW&&q.sets&&q.reps) titleHtml+=` <span style="color:var(--text-muted);font-size:13px;font-weight:normal;">(${q.sets}×${q.reps})</span>`;
+        if(isW&&q.sets&&q.reps)titleHtml+=` <span style="color:var(--text-muted);font-size:13px;font-weight:normal;">(${q.sets}×${q.reps})</span>`;
         const metaHtml=isW?'':`<div class="quest-meta">${DIFF_LABELS[q.diff]} | +${r.stat} ${STAT_LABELS[q.stat]||q.stat} | +${r.xp} XP</div>`;
         const diffAttr=isW?'':` data-diff="${q.diff}"`;
-
         const editExtra=isW
             ?`<div style="display:flex;gap:5px;"><input class="ep-sets" type="number" placeholder="Sets" min="1" style="flex:1;"><input class="ep-reps" type="number" placeholder="Reps" min="1" style="flex:1;"></div>`
             :`<select class="ep-stat">
@@ -811,7 +695,6 @@ function renderRoutines(){
                <div class="edit-diff-selector">
                  ${[1,2,3,4,5].map(v=>`<button class="edit-diff-btn ${v===q.diff?'active':''}" data-rank="${v}" onclick="setEditDiff(${q.id},${v})">${v===5?'BOSS':v}</button>`).join('')}
                </div>`;
-
         return `<div class="quest-item ${done?'completed':''}"${diffAttr} data-routine-id="${q.id}" draggable="true"
                      ondragstart="onDragStart(event,${q.id})" ondragover="onDragOver(event,${q.id})"
                      ondragend="onDragEnd()" ondrop="onDrop(event,${q.id})">
@@ -838,9 +721,7 @@ function renderRoutines(){
 
 function renderAll(){renderAdhoc();renderRoutines();}
 
-// ════════════════════════════════════════════════════════
-//  CALCULATORS
-// ════════════════════════════════════════════════════════
+// ── CALCULATORS ───────────────────────────────────────────────
 function promptNewFolder(){showInputModal('New Calculator Name','',name=>{if(!name)return;data.folders.push({id:Date.now(),name,transactions:[]});saveData();renderFolderList();});}
 function renameFolder(id){const f=data.folders.find(x=>x.id===id);if(!f)return;showInputModal('Rename',f.name,n=>{if(!n)return;f.name=n;saveData();renderFolderList();});}
 function deleteFolder(id){showConfirm("Delete this calculator and all its data?",()=>{data.folders=data.folders.filter(x=>x.id!==id);saveData();renderFolderList();});}
@@ -881,9 +762,7 @@ function renderFolderList(){
     }).join('');
 }
 
-// ════════════════════════════════════════════════════════
-//  MODALS
-// ════════════════════════════════════════════════════════
+// ── MODALS ────────────────────────────────────────────────────
 function showModal(text,isPenalty=false){document.getElementById('modal-text').innerText=text;const m=document.getElementById('sys-modal');m.classList.toggle('penalty',isPenalty);m.style.display='flex';}
 function closeModal(){document.getElementById('sys-modal').style.display='none';}
 function showConfirm(text,onYes){document.getElementById('confirm-text').innerText=text;document.getElementById('confirm-yes-btn').onclick=()=>{closeConfirm();onYes();};document.getElementById('confirm-modal').style.display='flex';}
