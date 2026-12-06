@@ -16,43 +16,73 @@
             --sys-red-glow: rgba(255,42,42,0.4);
             --sys-green: #00ff88;
             --sys-gold: #ffb700;
-               --text-main: #e0e0e0;
+            --text-main: #e0e0e0;
             --text-muted: #666;
             --border-color: #222;
             --rank-1: #00cc44;
             --rank-1-glow: rgba(0,204,68,0.35);
             --rank-2: #38bdf8;
             --rank-2-glow: rgba(56,189,248,0.35);
-            --rank-1: #3b82f6;
-            --rank-1-glow: rgba(59,130,246,0.35);
-            --rank-2: #ec4899;
-            --rank-2-glow: rgba(236,72,153,0.35);
             --rank-3: #f5c400;
             --rank-3-glow: rgba(245,196,0,0.35);
             --rank-4: #b87333;
             --rank-4-glow: rgba(184,115,51,0.35);
-            --rank-4: #f97316;
-            --rank-4-glow: rgba(249,115,22,0.35);
             --rank-5: #ff2a2a;
             --rank-5-glow: rgba(255,42,42,0.35);
         }
-@@ -61,6 +61,15 @@
+
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Rajdhani',sans-serif; user-select:none; }
+        body { background:var(--bg-color); color:var(--text-main); display:flex; justify-content:center; }
+        #app { width:100%; max-width:500px; min-height:100vh; padding:15px; display:flex; flex-direction:column; gap:15px; }
+
+        header { display:flex; align-items:center; justify-content:center; padding:5px 0 10px; border-bottom:1px solid var(--sys-blue); box-shadow:0 4px 15px -5px var(--sys-blue-glow); position:relative; }
+        h1 { font-size:26px; color:var(--sys-blue); text-transform:uppercase; letter-spacing:4px; text-shadow:0 0 10px var(--sys-blue-glow); }
+
+        #menu-btn { position:absolute; left:0; top:50%; transform:translateY(-50%); background:transparent; border:none; cursor:pointer; padding:6px 8px; display:flex; flex-direction:column; gap:4px; align-items:center; }
+        #menu-btn span { display:block; width:5px; height:5px; background:var(--sys-blue); border-radius:50%; box-shadow:0 0 4px var(--sys-blue); }
+        #menu-dropdown { display:none; position:absolute; top:calc(100% + 10px); left:0; background:#111; border:1px solid var(--sys-blue); z-index:200; min-width:180px; box-shadow:0 0 20px var(--sys-blue-glow); }
+        #menu-dropdown.open { display:block; }
+        .menu-item { padding:13px 18px; cursor:pointer; font-size:15px; font-weight:bold; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid #1a1a1a; letter-spacing:1px; }
+        .menu-item:last-child { border-bottom:none; }
+        .menu-item:hover { color:var(--sys-blue); background:rgba(0,229,255,0.05); }
+
+        .card { background:var(--panel-bg); border:1px solid var(--border-color); border-radius:4px; padding:12px; position:relative; }
+        .card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--sys-blue); box-shadow:0 0 10px var(--sys-blue); }
+        .card.rival-card::before { background:var(--sys-red); box-shadow:0 0 10px var(--sys-red); }
+        .header-row { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px; }
+        .hunter-rank { font-size:13px; color:var(--sys-blue); text-transform:uppercase; font-weight:bold; }
+        .level-text { font-size:20px; font-weight:700; color:white; }
+        .xp-text { font-size:13px; color:var(--sys-blue); }
+        .progress-bar { width:100%; height:6px; background:#222; margin-bottom:10px; }
+        .progress-fill { height:100%; background:var(--sys-blue); width:0%; box-shadow:0 0 10px var(--sys-blue); transition:width 0.3s; }
+        .rival-fill { background:var(--sys-red); box-shadow:0 0 10px var(--sys-red); }
+        .stats-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; }
+        .stat-box { background:#0a0a0a; border:1px solid #333; padding:5px 0; text-align:center; }
         .stat-value { font-size:16px; font-weight:700; color:var(--sys-blue); }
         .stat-label { font-size:10px; color:var(--text-muted); }
-
-        /* Rival card row with level controls */
-        .rival-header-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-        .rival-level-ctrl { display:flex; align-items:center; gap:6px; }
-        .rival-lvl-btn { background:transparent; border:1px solid #444; color:#666; width:24px; height:24px; cursor:pointer; font-size:14px; font-weight:bold; display:flex; align-items:center; justify-content:center; font-family:'Rajdhani',sans-serif; transition:0.15s; flex-shrink:0; }
-        .rival-lvl-btn:hover { border-color:var(--sys-red); color:var(--sys-red); }
-        .rival-lvl-btn:active { background:var(--sys-red); color:white; }
-        .rival-lvl-text { font-size:20px; font-weight:700; color:white; min-width:60px; text-align:center; }
-        .rival-status { font-size:11px; color:#555; margin-top:2px; }
 
         .day-end-btn { width:100%; padding:8px 0; background:transparent; border:1px solid var(--sys-blue); color:var(--sys-blue); font-size:13px; font-weight:bold; text-transform:uppercase; cursor:pointer; letter-spacing:3px; transition:background 0.15s; }
         .day-end-btn:hover { background:rgba(0,229,255,0.08); }
         .day-end-btn:active { background:var(--sys-blue); color:#000; }
-@@ -86,11 +95,11 @@
+
+        .nav-tabs { display:flex; gap:10px; }
+        .nav-tab { flex:1; padding:12px; background:transparent; border:1px solid #333; color:var(--text-muted); font-size:16px; font-weight:bold; text-transform:uppercase; cursor:pointer; text-align:center; transition:0.2s; }
+        .nav-tab.active { border-color:var(--sys-blue); color:var(--sys-blue); background:rgba(0,229,255,0.1); box-shadow:0 0 10px var(--sys-blue-glow) inset; }
+        .day-selector { display:flex; gap:5px; margin-bottom:10px; }
+        .day-btn { flex:1; padding:8px 0; background:#0a0a0a; border:1px solid #333; color:var(--text-muted); cursor:pointer; font-weight:bold; font-size:14px; }
+        .day-btn.active { border-color:var(--sys-blue); color:var(--sys-blue); background:rgba(0,229,255,0.1); }
+        .sub-tabs { display:flex; gap:5px; margin-bottom:15px; }
+        .sub-tab { flex:1; padding:10px; background:#0a0a0a; border:1px solid #333; color:var(--text-muted); cursor:pointer; font-weight:bold; text-transform:uppercase; font-size:14px; }
+        .sub-tab.active { border-color:var(--sys-blue); color:var(--sys-blue); }
+
+        .page { display:none; }
+        .page.active { display:flex; flex-direction:column; gap:15px; }
+        .view-container { display:none; }
+        .view-container.active { display:block; }
+
+        .quest-form { display:flex; flex-direction:column; gap:10px; margin-bottom:15px; background:#111; padding:12px; border:1px solid #222; }
+        input[type="text"], input[type="number"], select { width:100%; padding:10px; background:#050505; border:1px solid #333; color:white; font-size:15px; outline:none; font-family:'Rajdhani',sans-serif; }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus { border-color:var(--sys-blue); box-shadow:0 0 5px var(--sys-blue-glow); }
 
         .diff-selector { display:flex; gap:5px; }
         .diff-btn { flex:1; padding:8px 0; background:#050505; border:1px solid #333; color:var(--text-muted); cursor:pointer; text-align:center; font-weight:bold; font-family:'Rajdhani',sans-serif; transition:0.15s; }
@@ -61,15 +91,11 @@
         .diff-btn[data-rank="3"].active { background:rgba(245,196,0,0.12);   border-color:var(--rank-3); color:var(--rank-3); }
         .diff-btn[data-rank="4"].active { background:rgba(184,115,51,0.12);  border-color:var(--rank-4); color:var(--rank-4); }
         .diff-btn[data-rank="5"].active { background:rgba(255,42,42,0.12);   border-color:var(--rank-5); color:var(--rank-5); }
-        .diff-btn[data-rank="1"].active { background:rgba(59,130,246,0.12);   border-color:var(--rank-1); color:var(--rank-1); }
-        .diff-btn[data-rank="2"].active { background:rgba(236,72,153,0.12);   border-color:var(--rank-2); color:var(--rank-2); }
-        .diff-btn[data-rank="3"].active { background:rgba(245,196,0,0.12);    border-color:var(--rank-3); color:var(--rank-3); }
-        .diff-btn[data-rank="4"].active { background:rgba(249,115,22,0.12);   border-color:var(--rank-4); color:var(--rank-4); }
-        .diff-btn[data-rank="5"].active { background:rgba(255,42,42,0.12);    border-color:var(--rank-5); color:var(--rank-5); }
 
         .add-btn { padding:12px; background:transparent; border:1px solid var(--sys-blue); color:var(--sys-blue); font-size:15px; font-weight:bold; text-transform:uppercase; cursor:pointer; font-family:'Rajdhani',sans-serif; }
         .add-btn:active { background:var(--sys-blue); color:#000; }
-@@ -99,13 +108,12 @@
+
+        .quest-list { display:flex; flex-direction:column; gap:8px; }
         .quest-item { background:#0a0a0a; border:1px solid #333; padding:12px; display:flex; flex-direction:column; gap:8px; }
         .quest-item.dragging  { opacity:0.4; border-style:dashed; }
         .quest-item.drag-over { border-color:var(--sys-gold) !important; box-shadow:0 0 8px rgba(255,183,0,0.4); }
@@ -80,11 +106,37 @@
         .quest-item[data-diff="4"] { border-color:var(--rank-4); box-shadow:0 0 6px var(--rank-4-glow) inset; }
         .quest-item[data-diff="5"] { border-color:var(--rank-5); box-shadow:0 0 6px var(--rank-5-glow) inset; }
         .quest-item.completed { border-color:var(--sys-green) !important; box-shadow:none !important; }
-        .quest-item.completed { border-color:var(--sys-green) !important; box-shadow:none !important; opacity:0.75; }
 
         .quest-top-row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
         .quest-info { display:flex; flex-direction:column; flex-grow:1; }
-@@ -140,12 +148,13 @@
+        .quest-title { font-size:16px; font-weight:bold; color:white; margin-bottom:2px; }
+        .quest-meta { font-size:12px; font-weight:bold; }
+        .quest-item[data-diff="1"] .quest-meta { color:var(--rank-1); }
+        .quest-item[data-diff="2"] .quest-meta { color:var(--rank-2); }
+        .quest-item[data-diff="3"] .quest-meta { color:var(--rank-3); }
+        .quest-item[data-diff="4"] .quest-meta { color:var(--rank-4); }
+        .quest-item[data-diff="5"] .quest-meta { color:var(--rank-5); }
+        .quest-item.completed .quest-meta { color:var(--sys-green) !important; text-decoration:line-through; }
+
+        .quest-actions { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+        .btn { padding:8px 10px; background:transparent; border:1px solid #444; color:#888; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Rajdhani',sans-serif; white-space:nowrap; }
+        .btn:active { filter:brightness(1.4); }
+        .quest-item[data-diff="1"] .btn-complete { border-color:var(--rank-1); color:var(--rank-1); }
+        .quest-item[data-diff="2"] .btn-complete { border-color:var(--rank-2); color:var(--rank-2); }
+        .quest-item[data-diff="3"] .btn-complete { border-color:var(--rank-3); color:var(--rank-3); }
+        .quest-item[data-diff="4"] .btn-complete { border-color:var(--rank-4); color:var(--rank-4); }
+        .quest-item[data-diff="5"] .btn-complete { border-color:var(--rank-5); color:var(--rank-5); }
+        .quest-item.completed .btn-complete { border-color:var(--sys-gold); color:var(--sys-gold); }
+        .btn-edit   { border-color:#555; color:#aaa; }
+        .btn-move   { border-color:#444; color:#666; cursor:grab; font-size:16px; padding:8px; }
+        .btn-move:active { cursor:grabbing; }
+        .btn-delete { border-color:#333; color:#555; }
+
+        .edit-panel { display:none; flex-direction:column; gap:8px; background:#050505; border-top:1px solid #333; padding-top:10px; }
+        .edit-panel.open { display:flex; }
+        .edit-panel input, .edit-panel select { font-size:14px; padding:8px; }
+        .edit-panel-row { display:flex; gap:5px; }
+        .edit-save-btn   { flex:1; padding:9px; background:transparent; border:1px solid var(--sys-green); color:var(--sys-green); font-weight:bold; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:14px; }
         .edit-cancel-btn { padding:9px 12px; background:transparent; border:1px solid #444; color:#888; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:14px; }
         .edit-diff-selector { display:flex; gap:4px; }
         .edit-diff-btn { flex:1; padding:6px 0; background:#050505; border:1px solid #333; color:var(--text-muted); cursor:pointer; text-align:center; font-weight:bold; font-size:13px; font-family:'Rajdhani',sans-serif; }
@@ -93,82 +145,171 @@
         .edit-diff-btn[data-rank="3"].active { background:rgba(245,196,0,0.12);  border-color:var(--rank-3); color:var(--rank-3); }
         .edit-diff-btn[data-rank="4"].active { background:rgba(184,115,51,0.12); border-color:var(--rank-4); color:var(--rank-4); }
         .edit-diff-btn[data-rank="5"].active { background:rgba(255,42,42,0.12);  border-color:var(--rank-5); color:var(--rank-5); }
-        .edit-diff-btn[data-rank="1"].active { background:rgba(59,130,246,0.12);  border-color:var(--rank-1); color:var(--rank-1); }
-        .edit-diff-btn[data-rank="2"].active { background:rgba(236,72,153,0.12);  border-color:var(--rank-2); color:var(--rank-2); }
-        .edit-diff-btn[data-rank="3"].active { background:rgba(245,196,0,0.12);   border-color:var(--rank-3); color:var(--rank-3); }
-        .edit-diff-btn[data-rank="4"].active { background:rgba(249,115,22,0.12);  border-color:var(--rank-4); color:var(--rank-4); }
-        .edit-diff-btn[data-rank="5"].active { background:rgba(255,42,42,0.12);   border-color:var(--rank-5); color:var(--rank-5); }
 
-        /* ── SETTINGS ─────────────────────────────────────────── */
+        /* ── Settings ── */
         .settings-back { display:flex; align-items:center; gap:10px; cursor:pointer; color:var(--sys-blue); font-size:15px; font-weight:bold; text-transform:uppercase; padding-bottom:10px; border-bottom:1px solid #222; }
         .settings-back:hover { opacity:0.8; }
         .settings-section-title { font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; }
-@@ -154,6 +163,7 @@
+        .color-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:20px; }
+        .color-swatch { height:38px; cursor:pointer; border:2px solid transparent; transition:border-color 0.15s; }
         .color-swatch.active { border-color:white; }
         .color-swatch:hover  { border-color:rgba(255,255,255,0.5); }
 
-        /* ── CALCULATORS ──────────────────────────────────────── */
+        /* ── Calculators ── */
         .calc-header { display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #222; }
         .calc-header-left { display:flex; align-items:center; gap:12px; }
         .calc-back { background:transparent; border:none; color:var(--sys-blue); font-size:20px; cursor:pointer; padding:0; font-family:'Rajdhani',sans-serif; font-weight:bold; }
-@@ -193,6 +203,52 @@
+        .calc-page-title { font-size:18px; font-weight:bold; color:var(--sys-blue); text-transform:uppercase; letter-spacing:2px; }
+        .calc-add-btn { background:transparent; border:1px solid var(--sys-blue); color:var(--sys-blue); font-size:22px; width:36px; height:36px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+        .calc-add-btn:active { background:var(--sys-blue); color:#000; }
+        .folder-list { display:flex; flex-direction:column; gap:8px; }
+        .folder-item { background:#0a0a0a; border:1px solid #333; padding:14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:border-color 0.15s; }
+        .folder-item:hover { border-color:var(--sys-blue); }
+        .folder-name { font-size:17px; font-weight:bold; color:white; }
+        .folder-balance { font-size:16px; font-weight:bold; }
+        .folder-balance.pos  { color:var(--sys-green); }
+        .folder-balance.neg  { color:var(--sys-red); }
+        .folder-balance.zero { color:var(--text-muted); }
+        .folder-actions { display:flex; gap:6px; }
+        .folder-btn { background:transparent; border:1px solid #333; color:#666; padding:6px 9px; cursor:pointer; font-size:12px; font-weight:bold; font-family:'Rajdhani',sans-serif; }
+        .calc-detail-header { display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #222; }
+        .calc-balance-card { background:var(--panel-bg); border:1px solid var(--border-color); padding:16px; text-align:center; position:relative; }
+        .calc-balance-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--sys-blue); }
+        .calc-balance-label  { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:6px; }
+        .calc-balance-amount { font-size:36px; font-weight:700; }
+        .calc-balance-amount.pos  { color:var(--sys-green); }
+        .calc-balance-amount.neg  { color:var(--sys-red); }
+        .calc-balance-amount.zero { color:var(--text-muted); }
+        .calc-input-row { display:flex; gap:8px; }
+        .calc-input-row input { flex:1; }
+        .calc-op-btn { padding:10px 16px; background:transparent; border:1px solid #444; color:#888; font-size:22px; font-weight:bold; cursor:pointer; font-family:'Rajdhani',sans-serif; line-height:1; }
+        .calc-op-btn.plus  { border-color:var(--sys-green); color:var(--sys-green); }
+        .calc-op-btn.minus { border-color:var(--sys-red);   color:var(--sys-red); }
+        .calc-op-btn:active { filter:brightness(1.4); }
+        .tx-list { display:flex; flex-direction:column; gap:6px; }
+        .tx-item { display:flex; justify-content:space-between; align-items:center; background:#0a0a0a; border:1px solid #1a1a1a; padding:10px 12px; }
+        .tx-amount { font-size:17px; font-weight:bold; }
+        .tx-amount.pos { color:var(--sys-green); }
+        .tx-amount.neg { color:var(--sys-red); }
+        .tx-time { font-size:11px; color:var(--text-muted); margin-top:2px; }
         .tx-del { background:transparent; border:none; color:#444; cursor:pointer; font-size:16px; padding:2px 6px; font-family:'Rajdhani',sans-serif; }
         .tx-del:hover { color:var(--sys-red); }
 
-        /* ── NOTES ────────────────────────────────────────────── */
-        .note-list-item { background:#0a0a0a; border:1px solid #333; padding:14px 14px 12px; cursor:pointer; transition:border-color 0.15s; }
-        .note-list-item:hover { border-color:var(--sys-blue); }
-        .note-list-row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-        .note-list-left { flex:1; min-width:0; }
-        .note-list-name { font-size:17px; font-weight:bold; color:white; margin-bottom:3px; }
-        .note-list-preview { font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px; }
-        .note-list-meta { font-size:11px; color:#444; }
-        .note-list-actions { display:flex; gap:6px; flex-shrink:0; }
+        /* ══ NOTES ══════════════════════════════════════════════ */
+        .note-list { display:flex; flex-direction:column; gap:8px; }
 
-        /* Note detail page — full height */
-        #page-note-detail { padding:0; display:none; flex-direction:column; height:100vh; overflow:hidden; }
-        #page-note-detail.active { display:flex; }
-
-        .note-topbar { display:flex; align-items:center; gap:10px; padding:12px 15px 10px; border-bottom:1px solid #1a1a1a; flex-shrink:0; }
-        .note-back-btn { background:transparent; border:none; color:var(--sys-blue); font-size:20px; cursor:pointer; font-family:'Rajdhani',sans-serif; font-weight:bold; padding:0; flex-shrink:0; }
-        .note-title-display { font-size:16px; font-weight:bold; color:var(--sys-blue); text-transform:uppercase; letter-spacing:1px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .note-save-dot { width:8px; height:8px; border-radius:50%; background:#333; flex-shrink:0; transition:background 0.3s; }
-        .note-save-dot.saved { background:var(--sys-green); }
-
-        /* Toolbar */
-        .note-toolbar { display:flex; align-items:center; gap:5px; padding:8px 15px; border-bottom:1px solid #1a1a1a; flex-shrink:0; flex-wrap:wrap; }
-        .nt-btn { background:transparent; border:1px solid #2a2a2a; color:#555; padding:5px 10px; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:bold; transition:0.15s; user-select:none; -webkit-user-select:none; white-space:nowrap; }
-        .nt-btn:hover { border-color:#444; color:#999; }
-        .nt-btn.on { border-color:var(--sys-blue); color:var(--sys-blue); background:rgba(0,229,255,0.07); }
-        .nt-sep { width:1px; height:18px; background:#222; flex-shrink:0; margin:0 2px; }
-        .nt-btn.c-green  { border-color:#00cc44; color:#00cc44; }
-        .nt-btn.c-red    { border-color:#ff4444; color:#ff4444; }
-        .nt-btn.c-blue   { border-color:#38bdf8; color:#38bdf8; }
-        .nt-btn.c-yellow { border-color:#f5c400; color:#f5c400; }
-        .nt-btn.c-reset  { border-color:#333; color:#555; font-size:11px; }
-
-        /* Editor */
-        #note-editor {
-            flex:1; overflow-y:auto; padding:14px 15px;
-            font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:500;
-            line-height:1.75; color:#d0d0d0; outline:none;
-            user-select:text; -webkit-user-select:text;
-            white-space:pre-wrap; word-break:break-word;
+        .note-folder-item {
+            background:#0a0a0a; border:1px solid #333; padding:14px;
+            display:flex; justify-content:space-between; align-items:center;
+            cursor:pointer; transition:border-color 0.15s;
         }
-        #note-editor:empty::before { content:"Start writing..."; color:#333; pointer-events:none; }
+        .note-folder-item:hover { border-color:var(--sys-blue); }
+        .note-folder-left { display:flex; flex-direction:column; gap:3px; }
+        .note-folder-name { font-size:17px; font-weight:bold; color:white; }
+        .note-folder-preview {
+            font-size:12px; color:var(--text-muted);
+            font-family:'Inter',sans-serif; font-weight:400;
+            white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px;
+        }
+        .note-folder-actions { display:flex; gap:6px; flex-shrink:0; }
 
-        .note-footer { display:flex; justify-content:space-between; padding:6px 15px 10px; flex-shrink:0; border-top:1px solid #111; }
-        .note-footer-info { font-size:11px; color:#333; }
+        /* Note detail page */
+        .note-detail-header { display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #222; }
+        .note-detail-title { font-size:18px; font-weight:bold; color:var(--sys-blue); text-transform:uppercase; letter-spacing:2px; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-        /* ── MODALS ───────────────────────────────────────────── */
+        .note-toolbar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid #1a1a1a; }
+        .note-tool-btn {
+            background:transparent; border:1px solid #333; color:var(--text-muted);
+            padding:5px 10px; cursor:pointer; font-size:13px; font-weight:bold;
+            font-family:'Rajdhani',sans-serif; transition:0.15s;
+        }
+        .note-tool-btn:hover { border-color:var(--sys-blue); color:var(--sys-blue); }
+        .note-tool-btn.active { border-color:var(--sys-blue); color:var(--sys-blue); background:rgba(0,229,255,0.08); }
+        .note-char-count { font-size:11px; color:var(--text-muted); margin-left:auto; font-family:'Rajdhani',sans-serif; }
+
+        /* ══════════════════════════════════════════════════════════
+           NOTES — EDITOR BODY (contenteditable, replaces <textarea>)
+           Using contenteditable instead of <textarea> is what lets
+           each span of text keep its own font-size permanently, even
+           after the S/M/L buttons are pressed again later.
+           ══════════════════════════════════════════════════════════ */
+        .note-editor {
+            width:100%; min-height:calc(100vh - 260px);
+            background:#0a0a0a; border:1px solid #1a1a1a;
+            color:#d0d0d0; padding:16px;
+            font-family:'Inter', sans-serif;
+            font-size:14px; line-height:1.75;
+            outline:none;
+            user-select:text;
+            -webkit-user-select:text;
+            transition:border-color 0.15s;
+            white-space:pre-wrap;      /* keep line breaks + spaces like a textarea */
+            overflow-wrap:break-word;
+        }
+        .note-editor:focus { border-color:#2a2a2a; }
+        /* Placeholder text shown only when the editor is empty (CSS-only trick) */
+        .note-editor:empty::before {
+            content: attr(data-placeholder);
+            color:#444;
+        }
+
+        /* ── NOTES — TASK CHECKBOX ITEM (the "Task" toolbar button) ──
+           Each task is one inline block: a checkbox span + the task text.
+           Clicking the checkbox toggles .task-done, which strikes the text. */
+        .note-task-item {
+            display:flex; align-items:flex-start; gap:8px;
+            margin:2px 0;
+        }
+        .note-task-check {
+            flex-shrink:0; width:16px; height:16px; margin-top:2px;
+            border:1.5px solid var(--sys-blue); border-radius:3px;
+            display:inline-flex; align-items:center; justify-content:center;
+            cursor:pointer; font-size:11px; line-height:1; color:var(--sys-blue);
+            user-select:none; -webkit-user-select:none;
+        }
+        .note-task-text {
+            flex:1;
+            outline:none; border:none;      /* kill the browser's default border/outline that nested contenteditable spans get */
+            -webkit-appearance:none;
+        }
+        .note-task-item.task-done .note-task-check { background:var(--sys-blue); color:#000; }
+        .note-task-item.task-done .note-task-text { color:var(--text-muted); text-decoration:line-through; }
+
+        .note-save-indicator {
+            font-size:11px; color:var(--text-muted); text-align:right;
+            font-family:'Inter',sans-serif; min-height:16px;
+            transition:color 0.3s;
+        }
+        .note-save-indicator.saved { color:var(--sys-green); }
+
+        /* ── Modals ── */
         #sys-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000; }
         .modal-content { background:#050505; border:1px solid var(--sys-blue); padding:30px; text-align:center; box-shadow:0 0 20px var(--sys-blue-glow); max-width:90%; }
         .modal-title { color:var(--sys-blue); font-size:24px; margin-bottom:10px; text-transform:uppercase; }
-@@ -219,13 +275,15 @@
+        #modal-text { white-space:pre-line; color:white; font-size:18px; line-height:1.4; }
+        .modal-close { margin-top:20px; padding:10px 20px; background:var(--sys-blue); color:#000; border:none; font-weight:bold; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:16px; }
+        #sys-modal.penalty .modal-content { border-color:var(--sys-red); box-shadow:0 0 20px var(--sys-red-glow); }
+        #sys-modal.penalty .modal-title   { color:var(--sys-red); }
+        #sys-modal.penalty .modal-close   { background:var(--sys-red); color:white; }
+        #confirm-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1001; }
+        .confirm-content { background:#050505; border:1px solid #444; padding:25px; text-align:center; max-width:90%; }
+        .confirm-text { color:white; font-size:17px; line-height:1.5; margin-bottom:20px; }
+        .confirm-btns { display:flex; gap:10px; justify-content:center; }
+        .confirm-yes { padding:10px 24px; background:var(--sys-red); color:white; border:none; font-weight:bold; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:15px; }
+        .confirm-no  { padding:10px 24px; background:transparent; border:1px solid #555; color:#aaa; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:15px; }
+        #input-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1002; }
+        .input-modal-content { background:#050505; border:1px solid var(--sys-blue); padding:25px; max-width:90%; width:320px; box-shadow:0 0 20px var(--sys-blue-glow); }
+        .input-modal-title { color:var(--sys-blue); font-size:18px; font-weight:bold; text-transform:uppercase; margin-bottom:14px; letter-spacing:1px; }
+        #input-modal-field { width:100%; padding:10px; background:#0a0a0a; border:1px solid var(--sys-blue); color:white; font-size:16px; outline:none; font-family:'Rajdhani',sans-serif; }
+        .input-modal-btns { display:flex; gap:8px; margin-top:12px; }
+        .input-modal-ok     { flex:1; padding:10px; background:var(--sys-blue); color:#000; border:none; font-weight:bold; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:15px; }
+        .input-modal-cancel { padding:10px 14px; background:transparent; border:1px solid #444; color:#888; cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:15px; }
+    </style>
+</head>
 <body>
 <div id="app">
 
-    <!-- ── MAIN ──────────────────────────────────────────────── -->
+    <!-- ══ PAGE: MAIN ══ -->
     <div class="page active" id="page-main">
         <header>
             <button id="menu-btn" onclick="toggleMenu(event)">
@@ -180,107 +321,203 @@
                 <div class="menu-item" onclick="openPage('page-settings')">⚙ Settings</div>
             </div>
             <h1>System</h1>
-@@ -251,9 +309,16 @@ <h1>System</h1>
+        </header>
+
+        <div class="card">
+            <div class="header-row">
+                <div>
+                    <div class="hunter-rank">Rank: <span id="player-rank">E-Class</span></div>
+                    <div class="level-text">Level <span id="player-level">1</span></div>
+                </div>
+                <div class="xp-text"><span id="player-xp">0</span>/<span id="player-xp-needed">100</span> XP</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="player-xp-bar"></div></div>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-value" id="stat-str">10</div><div class="stat-label">STR</div></div>
+                <div class="stat-box"><div class="stat-value" id="stat-int">10</div><div class="stat-label">INT</div></div>
+                <div class="stat-box"><div class="stat-value" id="stat-hlt">10</div><div class="stat-label">HLT</div></div>
+                <div class="stat-box"><div class="stat-value" id="stat-dis">10</div><div class="stat-label">DIS</div></div>
+                <div class="stat-box"><div class="stat-value" id="stat-$">10</div><div class="stat-label">$</div></div>
+                <div class="stat-box"><div class="stat-value" id="stat-cha">10</div><div class="stat-label">CHA</div></div>
+            </div>
         </div>
 
         <div class="card rival-card">
             <div class="header-row">
                 <div><div class="hunter-rank" style="color:var(--sys-red)">The Shadow</div></div>
                 <div class="level-text">Lv <span id="rival-level">1</span></div>
-            <div class="rival-header-row">
-                <div>
-                    <div class="hunter-rank" style="color:var(--sys-red)">The Shadow</div>
-                    <div class="rival-status" id="rival-status">+1 level / day</div>
-                </div>
-                <div class="rival-level-ctrl">
-                    <button class="rival-lvl-btn" onclick="adjustRivalLevel(-1)">−</button>
-                    <div class="rival-lvl-text">Lv <span id="rival-level">1</span></div>
-                    <button class="rival-lvl-btn" onclick="adjustRivalLevel(1)">+</button>
-                </div>
             </div>
             <div class="progress-bar"><div class="progress-fill rival-fill" id="rival-xp-bar"></div></div>
         </div>
-@@ -329,12 +394,14 @@ <h1>System</h1>
+
+        <button class="day-end-btn" onclick="endDay()">END DAY</button>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-adhoc"   onclick="switchMainTab('adhoc')">Instant Quests</button>
+            <button class="nav-tab"        id="tab-routine" onclick="switchMainTab('routine')">Weekly Routines</button>
+        </div>
+
+        <div class="view-container active" id="view-adhoc">
+            <div class="quest-form">
+                <input type="text" id="adhoc-title" placeholder="Enter unpredictable task...">
+                <select id="adhoc-stat">
+                    <option value="str">STR (Physical)</option>
+                    <option value="int">INT (Study)</option>
+                    <option value="hlt">HLT (Health / Food)</option>
+                    <option value="dis">DIS (Discipline)</option>
+                    <option value="$">$ (Business / Wealth)</option>
+                    <option value="cha">CHA (Social)</option>
+                </select>
+                <div class="diff-selector" id="adhoc-diffs">
+                    <div class="diff-btn active" data-rank="1" onclick="setDiff('adhoc',1)">1</div>
+                    <div class="diff-btn"        data-rank="2" onclick="setDiff('adhoc',2)">2</div>
+                    <div class="diff-btn"        data-rank="3" onclick="setDiff('adhoc',3)">3</div>
+                    <div class="diff-btn"        data-rank="4" onclick="setDiff('adhoc',4)">4</div>
+                    <div class="diff-btn"        data-rank="5" onclick="setDiff('adhoc',5)">5 BOSS</div>
+                </div>
+                <button class="add-btn" onclick="addAdhocQuest()">Add Instant Quest</button>
+            </div>
+            <div class="quest-list" id="adhoc-list"></div>
+        </div>
+
+        <div class="view-container" id="view-routine">
+            <div class="day-selector">
+                <button class="day-btn" onclick="switchDay(0)" id="day-0">SUN</button>
+                <button class="day-btn" onclick="switchDay(1)" id="day-1">MON</button>
+                <button class="day-btn" onclick="switchDay(2)" id="day-2">TUE</button>
+                <button class="day-btn" onclick="switchDay(3)" id="day-3">WED</button>
+                <button class="day-btn" onclick="switchDay(4)" id="day-4">THU</button>
+                <button class="day-btn" onclick="switchDay(5)" id="day-5">FRI</button>
+                <button class="day-btn" onclick="switchDay(6)" id="day-6">SAT</button>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" id="sub-general" onclick="switchRoutineType('general')">Daily Tasks</button>
+                <button class="sub-tab"        id="sub-workout" onclick="switchRoutineType('workout')">Workout</button>
+            </div>
+            <div class="quest-form">
+                <input type="text" id="routine-title" placeholder="Enter routine task for this day...">
+                <div id="routine-workout-inputs" style="display:none;gap:5px;flex-direction:column;">
+                    <input type="number" id="routine-sets" placeholder="Sets (e.g. 3)" min="1">
+                    <input type="number" id="routine-reps" placeholder="Reps (e.g. 10)" min="1">
+                </div>
+                <select id="routine-stat">
+                    <option value="str">STR (Physical)</option>
+                    <option value="int">INT (Study)</option>
+                    <option value="hlt">HLT (Health / Food)</option>
+                    <option value="dis">DIS (Discipline)</option>
+                    <option value="$">$ (Business / Wealth)</option>
+                    <option value="cha">CHA (Social)</option>
+                </select>
+                <div class="diff-selector" id="routine-diffs">
+                    <div class="diff-btn active" data-rank="1" onclick="setDiff('routine',1)">1</div>
+                    <div class="diff-btn"        data-rank="2" onclick="setDiff('routine',2)">2</div>
+                    <div class="diff-btn"        data-rank="3" onclick="setDiff('routine',3)">3</div>
+                    <div class="diff-btn"        data-rank="4" onclick="setDiff('routine',4)">4</div>
+                    <div class="diff-btn"        data-rank="5" onclick="setDiff('routine',5)">5 BOSS</div>
+                </div>
+                <button class="add-btn" onclick="addRoutine()">Add to Routine</button>
+            </div>
+            <div class="quest-list" id="routine-list"></div>
         </div>
     </div>
 
-    <!-- ── SETTINGS ──────────────────────────────────────────── -->
+    <!-- ══ PAGE: SETTINGS ══ -->
     <div class="page" id="page-settings">
         <div class="settings-back" onclick="openPage('page-main')">← Back</div>
         <div><div class="settings-section-title">Accent Color</div><div class="color-grid" id="accent-grid"></div></div>
         <div><div class="settings-section-title">Background Color</div><div class="color-grid" id="bg-grid"></div></div>
+        <div>
+            <div class="settings-section-title">Backup &amp; Transfer</div>
+            <div style="color:var(--text-muted);font-size:12px;font-family:'Inter',sans-serif;line-height:1.6;margin-bottom:12px;">
+                Export saves everything — stats, quests, routines, calculators, notes — into one file. Import it on a new phone to restore it all.
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button class="add-btn" style="flex:1;" onclick="exportAllData()">⬇ EXPORT DATA</button>
+                <button class="add-btn" style="flex:1;" onclick="document.getElementById('import-file-input').click()">⬆ IMPORT DATA</button>
+            </div>
+            <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" onchange="importAllData(event)">
+        </div>
     </div>
 
-    <!-- ── CALCULATORS LIST ───────────────────────────────────── -->
+    <!-- ══ PAGE: CALCULATORS LIST ══ -->
     <div class="page" id="page-calc">
         <div class="calc-header">
             <div class="calc-header-left">
-@@ -346,6 +413,7 @@ <h1>System</h1>
+                <button class="calc-back" onclick="openPage('page-main')">←</button>
+                <div class="calc-page-title">Calculators</div>
+            </div>
+            <button class="calc-add-btn" onclick="promptNewFolder()">+</button>
+        </div>
         <div class="folder-list" id="folder-list"></div>
     </div>
 
-    <!-- ── CALCULATOR DETAIL ──────────────────────────────────── -->
+    <!-- ══ PAGE: CALCULATOR DETAIL ══ -->
     <div class="page" id="page-calc-detail">
         <div class="calc-detail-header">
             <button class="calc-back" onclick="openPage('page-calc')">←</button>
-@@ -365,19 +433,72 @@ <h1>System</h1>
+            <div class="calc-page-title" id="detail-title">—</div>
+        </div>
+        <div class="calc-balance-card">
+            <div class="calc-balance-label">Net Balance</div>
+            <div class="calc-balance-amount zero" id="detail-balance">0</div>
+        </div>
+        <div class="quest-form" style="gap:10px;">
+            <div class="calc-input-row">
+                <input type="number" id="calc-amount" placeholder="Enter amount..." step="any">
+                <button class="calc-op-btn plus"  onclick="addTx(1)">+</button>
+                <button class="calc-op-btn minus"  onclick="addTx(-1)">−</button>
+            </div>
+        </div>
         <div class="tx-list" id="tx-list"></div>
     </div>
 
-    <!-- ── NOTES LIST ─────────────────────────────────────────── -->
+    <!-- ══ PAGE: NOTES LIST ══ -->
     <div class="page" id="page-notes">
         <div class="calc-header">
             <div class="calc-header-left">
                 <button class="calc-back" onclick="openPage('page-main')">←</button>
-                <div class="calc-page-title">Note Taker</div>
+                <div class="calc-page-title">Notes</div>
             </div>
-            <button class="calc-add-btn" onclick="promptNewNote()">+</button>
+            <button class="calc-add-btn" onclick="promptNewNote()" title="New note">+</button>
         </div>
-        <div class="folder-list" id="note-list"></div>
+        <div class="note-list" id="note-list"></div>
     </div>
 
-    <!-- ── NOTE DETAIL ────────────────────────────────────────── -->
+    <!-- ══ PAGE: NOTE DETAIL ══ -->
     <div class="page" id="page-note-detail">
-        <div class="note-topbar">
-            <button class="note-back-btn" onclick="exitNote()">←</button>
-            <div class="note-title-display" id="note-title-display">—</div>
-            <div class="note-save-dot" id="note-save-dot"></div>
+        <div class="note-detail-header">
+            <button class="calc-back" onclick="saveNoteAndBack()">←</button>
+            <div class="note-detail-title" id="note-detail-title">—</div>
         </div>
-
+        <!-- ══ NOTE TOOLBAR ══
+             S/M/L: sets the font-size that NEW typing will use from now on.
+             Text already in the note keeps whatever size it was typed at.
+             •  and ✓: insert plain bullet / tick-mark text (not clickable, just visual).
+             + Task: inserts a REAL clickable checkbox task line (see note-task-item). -->
         <div class="note-toolbar">
-            <!-- Bold -->
-            <button class="nt-btn" id="nt-bold" onmousedown="ntBold(event)"><b>B</b></button>
-            <div class="nt-sep"></div>
-            <!-- Size -->
-            <button class="nt-btn" onmousedown="ntSize(event,'11px')">S</button>
-            <button class="nt-btn" onmousedown="ntSize(event,'13px')">M</button>
-            <button class="nt-btn" onmousedown="ntSize(event,'17px')">L</button>
-            <button class="nt-btn" onmousedown="ntSize(event,'22px')">XL</button>
-            <div class="nt-sep"></div>
-            <!-- Colors -->
-            <button class="nt-btn c-green"  onmousedown="ntColor(event,'#00cc44')">●</button>
-            <button class="nt-btn c-red"    onmousedown="ntColor(event,'#ff4444')">●</button>
-            <button class="nt-btn c-blue"   onmousedown="ntColor(event,'#38bdf8')">●</button>
-            <button class="nt-btn c-yellow" onmousedown="ntColor(event,'#f5c400')">●</button>
-            <button class="nt-btn c-reset"  onmousedown="ntColor(event,'#d0d0d0')" title="Reset color">✕</button>
+            <button class="note-tool-btn" id="fs-small"  onclick="setTypingFontSize(12)">S</button>
+            <button class="note-tool-btn active" id="fs-med" onclick="setTypingFontSize(14)">M</button>
+            <button class="note-tool-btn" id="fs-large" onclick="setTypingFontSize(17)">L</button>
+            <div style="width:1px;height:18px;background:#333;margin:0 4px;"></div>
+            <button class="note-tool-btn" onclick="insertBullet()">•</button>
+            <button class="note-tool-btn" onclick="insertTickText()">✓</button>
+            <button class="note-tool-btn" onclick="insertTaskItem()">+ Task</button>
+            <span class="note-char-count" id="note-char-count">0 chars</span>
         </div>
-
-        <div id="note-editor" contenteditable="true" spellcheck="true"
-             oninput="onNoteEdit()"
-             onkeyup="updateBoldBtn()"
-             onmouseup="updateBoldBtn()"
-             ontouchend="updateBoldBtn()">
-        </div>
-
-        <div class="note-footer">
-            <span class="note-footer-info" id="note-word-count">0 words</span>
-            <span class="note-footer-info" id="note-save-label">auto-save on</span>
-        </div>
+        <!-- contenteditable replaces the old <textarea> so each span of text
+             can carry its own font-size permanently (see .note-editor CSS) -->
+        <div id="note-editor" class="note-editor"
+             contenteditable="true"
+             data-placeholder="Start writing..."
+             oninput="onNoteInput()"
+             onkeydown="handleNoteKeydown(event)"
+             onclick="handleNoteClick(event)"></div>
+        <div class="note-save-indicator" id="note-save-indicator"></div>
     </div>
 
 </div>
 
-<!-- modals -->
+<!-- Modals -->
 <div id="sys-modal"><div class="modal-content"><div class="modal-title">[ System Message ]</div><div id="modal-text"></div><button class="modal-close" onclick="closeModal()">Confirm</button></div></div>
 <div id="confirm-modal"><div class="confirm-content"><div class="confirm-text" id="confirm-text"></div><div class="confirm-btns"><button class="confirm-yes" id="confirm-yes-btn">Confirm</button><button class="confirm-no" onclick="closeConfirm()">Cancel</button></div></div></div>
 <div id="input-modal"><div class="input-modal-content"><div class="input-modal-title" id="input-modal-title">Name</div><input type="text" id="input-modal-field" autocomplete="off"><div class="input-modal-btns"><button class="input-modal-ok" id="input-modal-ok">OK</button><button class="input-modal-cancel" onclick="closeInputModal()">Cancel</button></div></div></div>
@@ -290,50 +527,56 @@
 const DIFF_REWARDS = {1:{xp:25,stat:1},2:{xp:45,stat:2},3:{xp:100,stat:3},4:{xp:200,stat:5},5:{xp:400,stat:8}};
 const DIFF_LABELS  = {1:'Rank 1',2:'Rank 2',3:'Rank 3',4:'Rank 4',5:'BOSS'};
 const STAT_LABELS  = {str:'STR',int:'INT',hlt:'HLT',dis:'DIS','$':'$',cha:'CHA'};
-const DIFF_REWARDS={1:{xp:25,stat:1},2:{xp:45,stat:2},3:{xp:100,stat:3},4:{xp:200,stat:5},5:{xp:400,stat:8}};
-const DIFF_LABELS={1:'Rank 1',2:'Rank 2',3:'Rank 3',4:'Rank 4',5:'BOSS'};
-const STAT_LABELS={str:'STR',int:'INT',hlt:'HLT',dis:'DIS','$':'$',cha:'CHA'};
-const RIVAL_MAX_OFFLINE_DAYS=3; // shadow stops gaining after 3 days offline
 
 const ACCENT_COLORS = [
-const ACCENT_COLORS=[
     {name:'Cyan',hex:'#00e5ff'},{name:'Lime',hex:'#aaff00'},{name:'Green',hex:'#00ff88'},
     {name:'Mint',hex:'#00ffcc'},{name:'Sky',hex:'#38bdf8'},{name:'Blue',hex:'#3b82f6'},
     {name:'Indigo',hex:'#818cf8'},{name:'Violet',hex:'#a78bfa'},{name:'Purple',hex:'#c084fc'},
-@@ -386,7 +507,7 @@ <h1>System</h1>
+    {name:'Pink',hex:'#f472b6'},{name:'Rose',hex:'#fb7185'},{name:'Red',hex:'#ff2a2a'},
+    {name:'Orange',hex:'#ff8c00'},{name:'Amber',hex:'#ffb700'},{name:'Yellow',hex:'#fde047'},
     {name:'White',hex:'#e0e0e0'},{name:'Silver',hex:'#94a3b8'},{name:'Teal',hex:'#2dd4bf'},
     {name:'Emerald',hex:'#34d399'},{name:'Gold',hex:'#ffd700'},
 ];
 const BG_COLORS = [
-const BG_COLORS=[
     {name:'Black',hex:'#050505'},{name:'Obsidian',hex:'#0a0a0a'},{name:'Charcoal',hex:'#111111'},
     {name:'Dark Grey',hex:'#1a1a1a'},{name:'Slate',hex:'#0f172a'},{name:'Navy',hex:'#0d1b2a'},
     {name:'Deep Blue',hex:'#050d1a'},{name:'Midnight',hex:'#0a0a1a'},{name:'Dark Teal',hex:'#061414'},
-@@ -395,8 +516,7 @@ <h1>System</h1>
+    {name:'Dark Green',hex:'#060f06'},{name:'Forest',hex:'#0a150a'},{name:'Dark Purple',hex:'#0d0614'},
+    {name:'Plum',hex:'#120812'},{name:'Dark Red',hex:'#150505'},{name:'Espresso',hex:'#100a05'},
     {name:'Dark Brown',hex:'#0f0b07'},{name:'Warm Dark',hex:'#111008'},{name:'Iron',hex:'#0d0d0f'},
     {name:'Void',hex:'#000000'},{name:'Dark Sand',hex:'#0e0d0a'},
 ];
 
 const MEN_LIST = [
-const MEN_LIST=[
     "a dust mite","a newborn baby","a 1 year old","a toddler","a 4 year old boy",
     "a 5 year old Indian boy","a 6 year old","a 7 year old","an 8 year old","a 9 year old",
     "a 10 year old Chinese boy","an 11 year old kid","a middle schooler","a high school freshman","a standard teenager",
-@@ -422,51 +542,62 @@ <h1>System</h1>
+    "an average couch potato","a casual jogger","an amateur chess player","a local gym bro","a high school athlete",
+    "a college athlete","a police officer","a firefighter","a swat team member","a Navy SEAL",
+    "an MMA amateur","a pro boxer","a UFC fighter","Conor McGregor","Jon Jones",
+    "Muhammad Ali","Bruce Lee","Jackie Chan","Chuck Norris","Ip Man",
+    "Alexander the Great","Julius Caesar","Genghis Khan","King Leonidas","Spartacus",
+    "Miyamoto Musashi","Lu Bu","Achilles","Hercules (Myth)","Gilgamesh",
+    "King Arthur","Robin Hood","Zorro","James Bond","John Wick",
+    "Jason Bourne","Ethan Hunt","Rambo","Terminator (T-800)","RoboCop",
+    "Predator","Master Chief","Doomguy","Captain America","Winter Soldier",
+    "Black Panther","Batman","Nightwing","Daredevil","Iron Fist",
+    "Spider-Man","Wolverine","Deadpool","Luke Skywalker","Darth Vader",
+    "Yoda","Obi-Wan Kenobi","The Mandalorian","Guts (Berserk)","Levi Ackerman",
+    "Tanjiro Kamado","Zoro (One Piece)","Sanji","Edward Elric","Gon Freecss",
+    "Killua Zoldyck","Yusuke Urameshi","Kenshin Himura","Baki Hanma","Yujiro Hanma",
+    "Ohma Tokita","Garou","Genos","All Might","Endeavor",
+    "Deku","Katsuki Bakugo","Shoto Todoroki","Naruto Uzumaki","Sasuke Uchiha",
+    "Kakashi Hatake","Itachi Uchiha","Madara Uchiha","Monkey D. Luffy","Kaido",
+    "Gojo Satoru","Ryomen Sukuna","Toji Fushiguro","Ichigo Kurosaki","Sosuke Aizen",
+    "Kenpachi Zaraki","Mob (Shigeo)","Tatsumaki","Invincible (Mark)","Omni-Man",
     "Homelander","Superman","Thor","Hulk","Kratos",
     "Asura","Vegeta","Broly","Goku","Beerus","Saitama"
 ];
-function getComparison(lvl){if(lvl===500)return "Elon Musk";if(lvl>=121)return "a literal Deity";return MEN_LIST[lvl]||"an unknown challenger";}
 function getComparison(lvl){if(lvl===500)return"Elon Musk";if(lvl>=121)return"a literal Deity";return MEN_LIST[lvl]||"an unknown challenger";}
 
 // ── XP FORMULA ────────────────────────────────────────────────
 function getXpNeeded(lvl){
-    const tier=Math.floor((lvl-1)/100);
-    const stepSize=20+tier*10;
-    const posInTier=((lvl-1)%100);
-    let xpAtTierStart=100;
-    for(let t=0;t<tier;t++){const s=20+t*10;xpAtTierStart=xpAtTierStart+99*s+10;}
-    return xpAtTierStart+posInTier*stepSize;
     const tier=Math.floor((lvl-1)/100),stepSize=20+tier*10,posInTier=(lvl-1)%100;
     let base=100;
     for(let t=0;t<tier;t++){const s=20+t*10;base=base+99*s+10;}
@@ -345,14 +588,13 @@ let data={
     player:{level:1,xp:0,stats:{str:10,int:10,hlt:10,dis:10,'$':10,cha:10}},
     rival:{level:1,xp:0},
     quests:[],routines:[],folders:[],
-    rival:{level:1,lastLevelDay:null}, // day-based leveling
-    quests:[],routines:[],folders:[],notes:[],
+    notes:[],   // [{id, name, content, updatedAt}]
     theme:{accentIdx:0,bgIdx:0},
     lastLogin:Date.now()
 };
 let activeTab='adhoc',activeDay=new Date().getDay(),activeRoutineType='general';
 let adhocDiff=1,routineDiff=1,dragSrcId=null,activeFolderId=null;
-let activeNoteId=null,noteSaveTimer=null;
+let activeNoteId=null,noteSaveTimer=null,noteFontSize=14;
 
 // ── INIT ──────────────────────────────────────────────────────
 function init(){
@@ -365,62 +607,27 @@ function init(){
         if(data.player.stats.vit!==undefined){data.player.stats.hlt=data.player.stats.vit;delete data.player.stats.vit;}
         if(!data.routines) data.routines=[];
         if(!data.folders)  data.folders=[];
+        if(!data.notes)    data.notes=[];
         if(!data.theme)    data.theme={accentIdx:0,bgIdx:0};
         data.routines.forEach(r=>{if(r.stat==='sta')r.stat='$';if(r.stat==='vit')r.stat='hlt';if(r.order===undefined)r.order=0;});
         calcOffline();
-        try{
-            const parsed=JSON.parse(saved);
-            data=Object.assign(data,parsed);
-            if(!data.player.stats) data.player.stats={str:10,int:10,hlt:10,dis:10,'$':10,cha:10};
-            if(data.player.stats.sta!==undefined){data.player.stats['$']=data.player.stats.sta;delete data.player.stats.sta;}
-            if(data.player.stats.vit!==undefined){data.player.stats.hlt=data.player.stats.vit;delete data.player.stats.vit;}
-            if(!data.routines) data.routines=[];
-            if(!data.folders)  data.folders=[];
-            if(!data.notes)    data.notes=[];
-            if(!data.theme)    data.theme={accentIdx:0,bgIdx:0};
-            // migrate old rival that had xp field
-            if(data.rival.xp!==undefined) delete data.rival.xp;
-            if(data.rival.lastLevelDay===undefined) data.rival.lastLevelDay=null;
-            data.routines.forEach(r=>{
-                if(r.stat==='sta')r.stat='$';
-                if(r.stat==='vit')r.stat='hlt';
-                if(r.order===undefined)r.order=0;
-            });
-        }catch(e){console.warn('save parse error',e);}
     }
-    // Apply offline rival catch-up (day-based, max 3 days)
-    calcRivalOffline();
     applyTheme();buildSettingsPage();switchDay(activeDay);updateUI();renderAll();
-    // Tick every minute — rival gains 1 level per day = 1/1440 per minute
     let _saveTick=0;
     setInterval(()=>{
         data.rival.xp+=0.015+(data.rival.level*0.001);
         checkLevelUps(false);updateUI();
         _saveTick++;if(_saveTick>=30){saveData();_saveTick=0;}
     },1000);
-        tickRival();
-        updateUI();
-        _saveTick++;
-        if(_saveTick>=5){saveData();_saveTick=0;}
-    },60000); // every minute
     document.addEventListener('click',e=>{
         const dd=document.getElementById('menu-dropdown'),btn=document.getElementById('menu-btn');
         if(!btn.contains(e.target)&&!dd.contains(e.target)) dd.classList.remove('open');
-@@ -475,19 +606,63 @@ <h1>System</h1>
+    });
+}
 
 function saveData(){data.lastLogin=Date.now();localStorage.setItem('soloLifeRpgV4',JSON.stringify(data));}
 
 function calcOffline(){
-// ── RIVAL LOGIC (day-based) ───────────────────────────────────
-// The shadow gains exactly 1 full level per calendar day.
-// If the user hasn't opened the app for >3 days, shadow stops.
-
-function todayStr(){
-    const d=new Date();
-    return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-}
-
-function calcRivalOffline(){
     const now=Date.now();
     const sec=Math.max(0,Math.min((now-data.lastLogin)/1000,259200));
     if(sec>0){
@@ -431,94 +638,60 @@ function calcRivalOffline(){
             while(data.rival.xp>=getXpNeeded(data.rival.level)){data.rival.xp-=getXpNeeded(data.rival.level);data.rival.level++;}
             rem-=chunk;
         }
-    const msOffline=now-(data.lastLogin||now);
-    const daysOffline=msOffline/(1000*60*60*24);
-    // If offline more than 3 days, shadow doesn't gain anything
-    if(daysOffline>RIVAL_MAX_OFFLINE_DAYS) return;
-    // Count how many calendar days have passed where shadow should gain
-    const daysToGive=Math.floor(Math.min(daysOffline,RIVAL_MAX_OFFLINE_DAYS));
-    if(daysToGive>0){
-        data.rival.level=Math.max(1,data.rival.level+daysToGive);
-    }
-}
-
-function tickRival(){
-    // Every minute check if we've crossed into a new day since last level-up
-    const today=todayStr();
-    if(data.rival.lastLevelDay===null){
-        data.rival.lastLevelDay=today;
-        return;
-    }
-    if(data.rival.lastLevelDay!==today){
-        // New calendar day — give +1 level
-        data.rival.level=Math.max(1,data.rival.level+1);
-        data.rival.lastLevelDay=today;
-        saveData();
-    }
-}
-
-function adjustRivalLevel(delta){
-    data.rival.level=Math.max(1,data.rival.level+delta);
-    // Reset lastLevelDay so it won't double-tick today
-    data.rival.lastLevelDay=todayStr();
-    saveData();updateUI();
-}
-
-function updateRivalStatus(){
-    const el=document.getElementById('rival-status');
-    if(!el)return;
-    const now=Date.now();
-    const msOffline=now-(data.lastLogin||now);
-    const daysOffline=msOffline/(1000*60*60*24);
-    if(daysOffline>RIVAL_MAX_OFFLINE_DAYS){
-        el.innerText='⏸ frozen (3+ days offline)';
-        el.style.color='#555';
-    } else {
-        el.innerText='+1 level / day';
-        el.style.color='#555';
     }
     data.lastLogin=now;
 }
 
-// ── THEME ─────────────────────────────────────────────────────
-@@ -502,8 +677,8 @@ <h1>System</h1>
-    r.setProperty('--border-color',shiftHex(bg.hex,20));
-    document.body.style.background=bg.hex;
+// ════════════════════════════════════════════════════════════════
+//  THEME  —  FEATURE BLOCK
+//  Accent color + background color pickers (Settings page).
+//  Just sets a few CSS custom properties on the root element.
+//  Storage: data.theme = {accentIdx, bgIdx} — index into the two
+//  color arrays (ACCENT_COLORS / BG_COLORS) defined near the top.
+// ════════════════════════════════════════════════════════════════
+function applyTheme(){
+    const acc=ACCENT_COLORS[data.theme.accentIdx]||ACCENT_COLORS[0],bg=BG_COLORS[data.theme.bgIdx]||BG_COLORS[0];
+    const r=document.documentElement.style;
+    r.setProperty('--sys-blue',acc.hex);r.setProperty('--sys-blue-glow',hexToRgba(acc.hex,0.4));
+    r.setProperty('--bg-color',bg.hex);r.setProperty('--panel-bg',shiftHex(bg.hex,10));
+    r.setProperty('--border-color',shiftHex(bg.hex,20));document.body.style.background=bg.hex;
 }
-function hexToRgba(hex,a){const rv=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgba(${rv},${g},${b},${a})`;}
-function shiftHex(hex,amt){let rv=Math.min(255,parseInt(hex.slice(1,3),16)+amt),g=Math.min(255,parseInt(hex.slice(3,5),16)+amt),b=Math.min(255,parseInt(hex.slice(5,7),16)+amt);return '#'+[rv,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function hexToRgba(hex,a){const rv=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return`rgba(${rv},${g},${b},${a})`;}
 function shiftHex(hex,amt){let rv=Math.min(255,parseInt(hex.slice(1,3),16)+amt),g=Math.min(255,parseInt(hex.slice(3,5),16)+amt),b=Math.min(255,parseInt(hex.slice(5,7),16)+amt);return'#'+[rv,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function buildSettingsPage(){
     const ag=document.getElementById('accent-grid'),bg=document.getElementById('bg-grid');
     ag.innerHTML='';bg.innerHTML='';
-@@ -512,7 +687,13 @@ <h1>System</h1>
+    ACCENT_COLORS.forEach((c,i)=>{const el=document.createElement('div');el.className='color-swatch'+(i===data.theme.accentIdx?' active':'');el.style.background=c.hex;el.title=c.name;el.onclick=()=>{data.theme.accentIdx=i;saveData();applyTheme();buildSettingsPage();};ag.appendChild(el);});
+    BG_COLORS.forEach((c,i)=>{const el=document.createElement('div');el.className='color-swatch'+(i===data.theme.bgIdx?' active':'');el.style.background=c.hex;if(i===0)el.style.border='2px solid #333';el.title=c.name;el.onclick=()=>{data.theme.bgIdx=i;saveData();applyTheme();buildSettingsPage();};bg.appendChild(el);});
 }
 
 // ── PAGE NAV ──────────────────────────────────────────────────
-function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu-dropdown').classList.remove('open');if(id==='page-calc')renderFolderList();}
 function openPage(id){
+    // auto-save note if leaving note detail
+    if(document.getElementById('page-note-detail').classList.contains('active')&&id!=='page-note-detail') flushNoteSave();
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     document.getElementById('menu-dropdown').classList.remove('open');
-    if(id==='page-calc') renderFolderList();
-    if(id==='page-notes') renderNoteList();
+    if(id==='page-calc')   renderFolderList();
+    if(id==='page-notes')  renderNoteList();
 }
 function toggleMenu(e){e.stopPropagation();document.getElementById('menu-dropdown').classList.toggle('open');}
 
 // ── LEVEL / RANK ──────────────────────────────────────────────
-@@ -530,23 +711,24 @@ <h1>System</h1>
+function getRank(lvl){if(lvl<20)return"E-Class";if(lvl<40)return"D-Class";if(lvl<60)return"C-Class";if(lvl<80)return"B-Class";if(lvl<100)return"A-Class";if(lvl<200)return"S-Class";return"God-Class";}
+function isToday(ts){if(!ts)return false;const t=new Date(ts),n=new Date();return t.getDate()===n.getDate()&&t.getMonth()===n.getMonth()&&t.getFullYear()===n.getFullYear();}
+
+function updateUI(){
+    const pReq=getXpNeeded(data.player.level);
+    document.getElementById('player-level').innerText=data.player.level;
+    const rankEl=document.getElementById('player-rank'),rank=getRank(data.player.level);
+    rankEl.innerText=rank;rankEl.style.color=rank==="God-Class"?"var(--sys-gold)":"var(--sys-blue)";rankEl.style.textShadow=rank==="God-Class"?"0 0 8px var(--sys-gold)":"none";
+    document.getElementById('player-xp').innerText=Math.floor(data.player.xp);
     document.getElementById('player-xp-needed').innerText=pReq;
     document.getElementById('player-xp-bar').style.width=`${Math.min((data.player.xp/pReq)*100,100)}%`;
     Object.keys(data.player.stats).forEach(s=>{const el=document.getElementById(`stat-${s}`);if(el)el.innerText=data.player.stats[s];});
-    const rReq=getXpNeeded(data.rival.level);
     document.getElementById('rival-level').innerText=data.rival.level;
-    document.getElementById('rival-xp-bar').style.width=`${Math.min((data.rival.xp/rReq)*100,100)}%`;
-    // Fake progress bar: show partial day progress
-    const now=new Date(),midnight=new Date(now);midnight.setHours(0,0,0,0);
-    const dayPct=(now-midnight)/(1000*60*60*24);
-    document.getElementById('rival-xp-bar').style.width=`${dayPct*100}%`;
-    updateRivalStatus();
+    document.getElementById('rival-xp-bar').style.width=`${Math.min((data.rival.xp/getXpNeeded(data.rival.level))*100,100)}%`;
 }
 
 function checkLevelUps(show=true){
@@ -536,7 +709,33 @@ function checkLevelUps(show=true){
 function applyReward(diff,stat){const r=DIFF_REWARDS[diff];data.player.xp+=r.xp;data.player.stats[stat]=(data.player.stats[stat]||10)+r.stat;checkLevelUps(true);saveData();updateUI();}
 function removeReward(diff,stat){
     const r=DIFF_REWARDS[diff];
-@@ -580,7 +762,6 @@ <h1>System</h1>
+    data.player.stats[stat]=Math.max(10,(data.player.stats[stat]||10)-r.stat);
+    data.player.xp-=r.xp;
+    while(data.player.xp<0){if(data.player.level<=1){data.player.xp=0;break;}data.player.level--;data.player.xp+=getXpNeeded(data.player.level);}
+}
+
+// ── END DAY ───────────────────────────────────────────────────
+function endDay(){
+    const today=new Date().getDay();
+    const missed=data.routines.filter(r=>r.day===today&&r.type!=='workout'&&!isToday(r.lastCompleted));
+    let lines=[];
+    missed.forEach(r=>{removeReward(r.diff,r.stat);const rw=DIFF_REWARDS[r.diff];lines.push(`✗ ${r.title}\n  -${rw.stat} ${STAT_LABELS[r.stat]||r.stat} | -${rw.xp} XP`);});
+    data.routines.forEach(r=>{r.lastCompleted=null;});
+    saveData();updateUI();renderAll();
+    if(!missed.length)showModal("Day complete!\n\nAll routines cleared.\nAll tasks reset for the next cycle.",false);
+    else showModal(`PENALTY APPLIED\n\n${missed.length} task(s) not completed:\n\n${lines.join('\n\n')}\n\n— All tasks reset for the next cycle.`,true);
+}
+
+// ── TABS ──────────────────────────────────────────────────────
+function switchMainTab(tab){activeTab=tab;['adhoc','routine'].forEach(t=>{document.getElementById(`tab-${t}`).classList.toggle('active',t===tab);document.getElementById(`view-${t}`).classList.toggle('active',t===tab);});}
+function switchDay(d){activeDay=d;document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));document.getElementById(`day-${d}`).classList.add('active');renderRoutines();}
+function switchRoutineType(type){
+    activeRoutineType=type;
+    ['general','workout'].forEach(t=>document.getElementById(`sub-${t}`).classList.toggle('active',t===type));
+    const isW=type==='workout';
+    document.getElementById('routine-stat').style.display=isW?'none':'block';
+    document.getElementById('routine-workout-inputs').style.display=isW?'flex':'none';
+    document.getElementById('routine-diffs').style.display=isW?'none':'flex';
     renderRoutines();
 }
 
@@ -544,226 +743,573 @@ function removeReward(diff,stat){
 function setDiff(ctx,val){if(ctx==='adhoc'){adhocDiff=val;updateDiffBtns('adhoc-diffs',val);}else{routineDiff=val;updateDiffBtns('routine-diffs',val);}}
 function updateDiffBtns(id,val){const btns=document.getElementById(id).children;for(let b of btns)b.classList.remove('active');btns[val-1].classList.add('active');}
 
-@@ -669,7 +850,6 @@ <h1>System</h1>
-        </div>`;
-    }).join('');
+// ════════════════════════════════════════════════════════════════
+//  INSTANT QUESTS (AD-HOC)  —  FEATURE BLOCK
+//  One-off tasks that aren't tied to a specific day. Completing one
+//  gives XP/stat reward once, then it's removed from the list.
+//  Storage: data.quests[] = [{id, title, stat, diff}]
+// ════════════════════════════════════════════════════════════════
+function addAdhocQuest(){
+    const title=document.getElementById('adhoc-title').value.trim();
+    if(!title)return alert("Task description required.");
+    data.quests.push({id:Date.now(),title,stat:document.getElementById('adhoc-stat').value,diff:adhocDiff});
+    document.getElementById('adhoc-title').value='';saveData();renderAdhoc();
+}
+function completeAdhoc(id){const idx=data.quests.findIndex(q=>q.id===id);if(idx===-1)return;applyReward(data.quests[idx].diff,data.quests[idx].stat);data.quests.splice(idx,1);saveData();renderAdhoc();}
+function deleteAdhoc(id){data.quests=data.quests.filter(q=>q.id!==id);saveData();renderAdhoc();}
+
+// ════════════════════════════════════════════════════════════════
+//  WEEKLY ROUTINES  —  FEATURE BLOCK
+//  Recurring daily-task and workout lists, one set per weekday (0-6).
+//  Includes drag-to-reorder and the inline EDIT panel per item.
+//  Storage: data.routines[] = [{id, title, stat, diff, day, type,
+//           sets, reps, lastCompleted, order}]
+// ════════════════════════════════════════════════════════════════
+function addRoutine(){
+    const title=document.getElementById('routine-title').value.trim();
+    if(!title)return alert("Routine description required.");
+    const isW=activeRoutineType==='workout';
+    const existing=data.routines.filter(r=>r.day===activeDay&&r.type===activeRoutineType);
+    const maxOrder=existing.length?Math.max(...existing.map(r=>r.order||0)):-1;
+    data.routines.push({id:Date.now(),title,stat:isW?null:document.getElementById('routine-stat').value,diff:isW?null:routineDiff,day:activeDay,type:activeRoutineType,sets:isW?(document.getElementById('routine-sets').value||null):null,reps:isW?(document.getElementById('routine-reps').value||null):null,lastCompleted:null,order:maxOrder+1});
+    document.getElementById('routine-title').value='';document.getElementById('routine-sets').value='';document.getElementById('routine-reps').value='';
+    saveData();renderRoutines();
+}
+function toggleRoutine(id){
+    const r=data.routines.find(x=>x.id===id);if(!r)return;
+    const isW=r.type==='workout';
+    if(isToday(r.lastCompleted)){showConfirm(isW?"Undo workout?":"Undo task? You will lose XP and stats.",()=>{if(!isW)removeReward(r.diff,r.stat);r.lastCompleted=null;saveData();updateUI();renderRoutines();});}
+    else{if(!isW)applyReward(r.diff,r.stat);r.lastCompleted=Date.now();saveData();renderRoutines();}
+}
+function deleteRoutine(id){showConfirm("Delete this routine permanently?",()=>{data.routines=data.routines.filter(x=>x.id!==id);saveData();renderRoutines();});}
+
+let editingRoutineId=null,editPendingDiff=null;
+function openEditPanel(id){
+    if(editingRoutineId&&editingRoutineId!==id)closeEditPanel(editingRoutineId);
+    const r=data.routines.find(x=>x.id===id);if(!r)return;
+    editingRoutineId=id;editPendingDiff=r.diff;
+    const panel=document.getElementById(`edit-panel-${id}`);if(!panel)return;
+    panel.querySelector('.ep-title').value=r.title;
+    if(r.type==='workout'){panel.querySelector('.ep-sets').value=r.sets||'';panel.querySelector('.ep-reps').value=r.reps||'';}
+    else{panel.querySelector('.ep-stat').value=r.stat;panel.querySelectorAll('.edit-diff-btn').forEach((b,i)=>b.classList.toggle('active',i+1===r.diff));}
+    panel.classList.add('open');
+}
+function closeEditPanel(id){const p=document.getElementById(`edit-panel-${id}`);if(p)p.classList.remove('open');if(editingRoutineId===id)editingRoutineId=null;}
+function setEditDiff(id,val){editPendingDiff=val;document.getElementById(`edit-panel-${id}`).querySelectorAll('.edit-diff-btn').forEach((b,i)=>b.classList.toggle('active',i+1===val));}
+function saveEditRoutine(id){
+    const r=data.routines.find(x=>x.id===id);if(!r)return;
+    const panel=document.getElementById(`edit-panel-${id}`);
+    const newTitle=panel.querySelector('.ep-title').value.trim();if(!newTitle)return alert("Title cannot be empty.");
+    const isW=r.type==='workout',wasDone=isToday(r.lastCompleted);
+    if(wasDone&&!isW)removeReward(r.diff,r.stat);
+    r.title=newTitle;r.diff=editPendingDiff;
+    if(isW){r.sets=panel.querySelector('.ep-sets').value||null;r.reps=panel.querySelector('.ep-reps').value||null;}
+    else{r.stat=panel.querySelector('.ep-stat').value;}
+    if(wasDone&&!isW)applyReward(r.diff,r.stat);
+    saveData();updateUI();editingRoutineId=null;renderRoutines();
 }
 
-function renderRoutines(){
-    const list=document.getElementById('routine-list');
-    const filtered=getSortedRoutines();
-@@ -685,12 +865,12 @@ <h1>System</h1>
-        const editExtra=isW
-            ?`<div style="display:flex;gap:5px;"><input class="ep-sets" type="number" placeholder="Sets" min="1" style="flex:1;"><input class="ep-reps" type="number" placeholder="Reps" min="1" style="flex:1;"></div>`
-            :`<select class="ep-stat">
-                <option value="str" ${q.stat==='str'?'selected':''}>STR (Physical)</option>
-                <option value="int" ${q.stat==='int'?'selected':''}>INT (Study)</option>
-                <option value="hlt" ${q.stat==='hlt'?'selected':''}>HLT (Health)</option>
-                <option value="dis" ${q.stat==='dis'?'selected':''}>DIS (Discipline)</option>
-                <option value="$"   ${q.stat==='$'  ?'selected':''}>$ (Business)</option>
-                <option value="cha" ${q.stat==='cha'?'selected':''}>CHA (Social)</option>
-                <option value="str" ${q.stat==='str'?'selected':''}>STR</option>
-                <option value="int" ${q.stat==='int'?'selected':''}>INT</option>
-                <option value="hlt" ${q.stat==='hlt'?'selected':''}>HLT</option>
-                <option value="dis" ${q.stat==='dis'?'selected':''}>DIS</option>
-                <option value="$"   ${q.stat==='$'  ?'selected':''}>$</option>
-                <option value="cha" ${q.stat==='cha'?'selected':''}>CHA</option>
-               </select>
-               <div class="edit-diff-selector">
-                 ${[1,2,3,4,5].map(v=>`<button class="edit-diff-btn ${v===q.diff?'active':''}" data-rank="${v}" onclick="setEditDiff(${q.id},${v})">${v===5?'BOSS':v}</button>`).join('')}
-@@ -718,7 +898,6 @@ <h1>System</h1>
-        </div>`;
-    }).join('');
-}
+function onDragStart(e,id){dragSrcId=id;e.dataTransfer.effectAllowed='move';setTimeout(()=>{const el=document.querySelector(`[data-routine-id="${id}"]`);if(el)el.classList.add('dragging');},0);}
+function onDragOver(e,id){e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.quest-item').forEach(el=>el.classList.remove('drag-over'));if(id!==dragSrcId){const el=document.querySelector(`[data-routine-id="${id}"]`);if(el)el.classList.add('drag-over');}}
+function onDragEnd(){document.querySelectorAll('.quest-item').forEach(el=>{el.classList.remove('dragging');el.classList.remove('drag-over');});dragSrcId=null;}
+function onDrop(e,targetId){e.preventDefault();if(!dragSrcId||dragSrcId===targetId)return;const filtered=getSortedRoutines();const si=filtered.findIndex(r=>r.id===dragSrcId),ti=filtered.findIndex(r=>r.id===targetId);if(si===-1||ti===-1)return;const[moved]=filtered.splice(si,1);filtered.splice(ti,0,moved);filtered.forEach((r,i)=>{r.order=i;});saveData();renderRoutines();}
+function getSortedRoutines(){return data.routines.filter(r=>r.day===activeDay&&r.type===activeRoutineType).sort((a,b)=>(a.order??0)-(b.order??0));}
 
-function renderAll(){renderAdhoc();renderRoutines();}
-
-// ── CALCULATORS ───────────────────────────────────────────────
-@@ -762,6 +941,176 @@ <h1>System</h1>
-    }).join('');
-}
-
-// ── NOTES ─────────────────────────────────────────────────────
-// Storage: notes[].html stores innerHTML of the editor.
-// Formatting: we use document.execCommand which works fine here because
-// we call it ONLY while the editor is focused and has a real selection.
-// The toolbar buttons use onmousedown + preventDefault to keep focus in editor.
-
-function promptNewNote(){
-    showInputModal('New Note Name','',name=>{
-        if(!name)return;
-        const note={id:Date.now(),name,html:'',updatedAt:Date.now()};
-        data.notes.push(note);
-        saveData();renderNoteList();
-        openNote(note.id);
-    });
-}
-
-function openNote(id){
-    const n=data.notes.find(x=>x.id===id);if(!n)return;
-    activeNoteId=id;
-    document.getElementById('note-title-display').innerText=n.name;
-    const ed=document.getElementById('note-editor');
-    ed.innerHTML=n.html||'';
-    updateWordCount();
-    setSaveDot(false);
-    openPage('page-note-detail');
-    setTimeout(()=>ed.focus(),80);
-}
-
-function exitNote(){
-    if(noteSaveTimer){clearTimeout(noteSaveTimer);noteSaveTimer=null;}
-    flushNote();
-    openPage('page-notes');
-}
-
-function onNoteEdit(){
-    updateWordCount();
-    setSaveDot(false);
-    if(noteSaveTimer)clearTimeout(noteSaveTimer);
-    noteSaveTimer=setTimeout(()=>{flushNote();noteSaveTimer=null;},1500);
-}
-
-function flushNote(){
-    if(!activeNoteId)return;
-    const n=data.notes.find(x=>x.id===activeNoteId);if(!n)return;
-    n.html=document.getElementById('note-editor').innerHTML;
-    n.updatedAt=Date.now();
-    saveData();
-    setSaveDot(true);
-    setTimeout(()=>setSaveDot(false),2000);
-}
-
-function setSaveDot(saved){
-    document.getElementById('note-save-dot').classList.toggle('saved',saved);
-    document.getElementById('note-save-label').innerText=saved?'saved':'auto-save on';
-}
-
-function updateWordCount(){
-    const txt=(document.getElementById('note-editor').innerText||'').trim();
-    const words=txt?txt.split(/\s+/).length:0;
-    document.getElementById('note-word-count').innerText=`${words} words`;
-}
-
-// ── NOTE FORMATTING ───────────────────────────────────────────
-// All toolbar buttons use onmousedown + preventDefault.
-// This prevents the editor from losing focus before execCommand runs.
-
-function ntBold(e){
-    e.preventDefault();
-    document.execCommand('bold',false,null);
-    updateBoldBtn();
-    onNoteEdit();
-}
-
-function ntSize(e,px){
-    e.preventDefault();
-    // Wrap selected text in a span with explicit font-size
-    const sel=window.getSelection();
-    if(!sel||sel.rangeCount===0||sel.isCollapsed){
-        // No selection — just insert a styled span at cursor for next typing
-        document.execCommand('insertHTML',false,`<span style="font-size:${px}">&#8203;</span>`);
-    } else {
-        const range=sel.getRangeAt(0);
-        const span=document.createElement('span');
-        span.style.fontSize=px;
-        try{range.surroundContents(span);}
-        catch(err){
-            // If selection crosses multiple elements, extract and wrap
-            const fragment=range.extractContents();
-            span.appendChild(fragment);
-            range.insertNode(span);
-        }
-        // Move cursor to end of span
-        range.selectNodeContents(span);
-        range.collapse(false);
-        sel.removeAllRanges();
-        sel.addRange(range);
-    }
-    onNoteEdit();
-}
-
-function ntColor(e,color){
-    e.preventDefault();
-    const sel=window.getSelection();
-    if(!sel||sel.rangeCount===0||sel.isCollapsed){
-        document.execCommand('insertHTML',false,`<span style="color:${color}">&#8203;</span>`);
-    } else {
-        const range=sel.getRangeAt(0);
-        const span=document.createElement('span');
-        span.style.color=color;
-        try{range.surroundContents(span);}
-        catch(err){
-            const fragment=range.extractContents();
-            span.appendChild(fragment);
-            range.insertNode(span);
-        }
-        range.selectNodeContents(span);
-        range.collapse(false);
-        sel.removeAllRanges();
-        sel.addRange(range);
-    }
-    onNoteEdit();
-}
-
-function updateBoldBtn(){
-    try{
-        const bold=document.queryCommandState('bold');
-        document.getElementById('nt-bold').classList.toggle('on',bold);
-    }catch(e){}
-}
-
-function renameNote(id){
-    const n=data.notes.find(x=>x.id===id);if(!n)return;
-    showInputModal('Rename Note',n.name,name=>{
-        if(!name)return;
-        n.name=name;n.updatedAt=Date.now();
-        saveData();renderNoteList();
-        if(activeNoteId===id) document.getElementById('note-title-display').innerText=name;
-    });
-}
-function deleteNote(id){
-    showConfirm("Delete this note permanently?",()=>{
-        data.notes=data.notes.filter(x=>x.id!==id);
-        saveData();renderNoteList();
-    });
-}
-function renderNoteList(){
-    const list=document.getElementById('note-list');
-    if(!data.notes.length){list.innerHTML='<div style="color:#555;text-align:center;padding:30px 0;">No notes yet.<br>Tap + to create one.</div>';return;}
-    const sorted=[...data.notes].sort((a,b)=>b.updatedAt-a.updatedAt);
-    list.innerHTML=sorted.map(n=>{
-        const tmp=document.createElement('div');tmp.innerHTML=n.html||'';
-        const preview=(tmp.innerText||'').replace(/\s+/g,' ').trim().slice(0,55)||'Empty note';
-        const d=new Date(n.updatedAt);
-        const meta=d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-        return `<div class="note-list-item" onclick="openNote(${n.id})">
-            <div class="note-list-row">
-                <div class="note-list-left">
-                    <div class="note-list-name">${escHtml(n.name)}</div>
-                    <div class="note-list-preview">${escHtml(preview)}</div>
-                    <div class="note-list-meta">${meta}</div>
-                </div>
-                <div class="note-list-actions" onclick="event.stopPropagation()">
-                    <button class="folder-btn" onclick="renameNote(${n.id})">RENAME</button>
-                    <button class="folder-btn" style="color:var(--sys-red);border-color:var(--sys-red);" onclick="deleteNote(${n.id})">DELETE</button>
+// ── RENDERING ─────────────────────────────────────────────────
+function renderAdhoc(){
+    const list=document.getElementById('adhoc-list');
+    if(!data.quests.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px 0;">No active instant quests.</div>';return;}
+    list.innerHTML=data.quests.map(q=>{
+        const r=DIFF_REWARDS[q.diff];
+        return`<div class="quest-item" data-diff="${q.diff}">
+            <div class="quest-top-row">
+                <div class="quest-info"><div class="quest-title">${escHtml(q.title)}</div><div class="quest-meta">${DIFF_LABELS[q.diff]} | +${r.stat} ${STAT_LABELS[q.stat]||q.stat} | +${r.xp} XP</div></div>
+                <div class="quest-actions">
+                    <button class="btn btn-complete" onclick="completeAdhoc(${q.id})">CLEAR</button>
+                    <button class="btn btn-delete"   onclick="deleteAdhoc(${q.id})">✕</button>
                 </div>
             </div>
         </div>`;
     }).join('');
 }
 
-// ── MODALS ────────────────────────────────────────────────────
+function renderRoutines(){
+    const list=document.getElementById('routine-list'),filtered=getSortedRoutines();
+    if(!filtered.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px 0;">No routines set for this day.</div>';return;}
+    list.innerHTML=filtered.map(q=>{
+        const isW=q.type==='workout',r=isW?null:DIFF_REWARDS[q.diff],done=isToday(q.lastCompleted);
+        let titleHtml=escHtml(q.title);
+        if(isW&&q.sets&&q.reps)titleHtml+=` <span style="color:var(--text-muted);font-size:13px;font-weight:normal;">(${q.sets}×${q.reps})</span>`;
+        const metaHtml=isW?'':`<div class="quest-meta">${DIFF_LABELS[q.diff]} | +${r.stat} ${STAT_LABELS[q.stat]||q.stat} | +${r.xp} XP</div>`;
+        const diffAttr=isW?'':` data-diff="${q.diff}"`;
+        const editExtra=isW
+            ?`<div style="display:flex;gap:5px;"><input class="ep-sets" type="number" placeholder="Sets" min="1" style="flex:1;"><input class="ep-reps" type="number" placeholder="Reps" min="1" style="flex:1;"></div>`
+            :`<select class="ep-stat"><option value="str" ${q.stat==='str'?'selected':''}>STR</option><option value="int" ${q.stat==='int'?'selected':''}>INT</option><option value="hlt" ${q.stat==='hlt'?'selected':''}>HLT</option><option value="dis" ${q.stat==='dis'?'selected':''}>DIS</option><option value="$" ${q.stat==='$'?'selected':''}>$</option><option value="cha" ${q.stat==='cha'?'selected':''}>CHA</option></select>
+               <div class="edit-diff-selector">${[1,2,3,4,5].map(v=>`<button class="edit-diff-btn ${v===q.diff?'active':''}" data-rank="${v}" onclick="setEditDiff(${q.id},${v})">${v===5?'BOSS':v}</button>`).join('')}</div>`;
+        return`<div class="quest-item ${done?'completed':''}"${diffAttr} data-routine-id="${q.id}" draggable="true"
+                     ondragstart="onDragStart(event,${q.id})" ondragover="onDragOver(event,${q.id})" ondragend="onDragEnd()" ondrop="onDrop(event,${q.id})">
+            <div class="quest-top-row">
+                <div class="quest-info"><div class="quest-title">${titleHtml}</div>${metaHtml}</div>
+                <div class="quest-actions">
+                    <button class="btn btn-move">☰</button>
+                    <button class="btn btn-complete" onclick="toggleRoutine(${q.id})">${done?'UNDO':'CLEAR'}</button>
+                    <button class="btn btn-edit"     onclick="openEditPanel(${q.id})">EDIT</button>
+                    <button class="btn btn-delete"   onclick="deleteRoutine(${q.id})">✕</button>
+                </div>
+            </div>
+            <div class="edit-panel" id="edit-panel-${q.id}">
+                <input class="ep-title" type="text" placeholder="Task title..." value="${escHtml(q.title)}">
+                ${editExtra}
+                <div class="edit-panel-row">
+                    <button class="edit-save-btn"   onclick="saveEditRoutine(${q.id})">SAVE CHANGES</button>
+                    <button class="edit-cancel-btn" onclick="closeEditPanel(${q.id})">CANCEL</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+function renderAll(){renderAdhoc();renderRoutines();}
+
+// ════════════════════════════════════════════════════════════════
+//  NOTES  —  FEATURE BLOCK
+//  Everything related to the Note Taker lives in this one block.
+//  Storage: each note is {id, name, content, updatedAt} in data.notes[]
+//  `content` now stores the editor's INNER HTML (not plain text), because
+//  we need to remember per-line font sizes and task checkbox states.
+//  That HTML is produced/read by the contenteditable <div id="note-editor">.
+// ════════════════════════════════════════════════════════════════
+
+// ── NOTES: list page (create / rename / delete / open) ──────────
+function promptNewNote(){
+    showInputModal('Note Name','',name=>{
+        if(!name)return;
+        data.notes.push({id:Date.now(),name,content:'',updatedAt:Date.now()});
+        saveData();renderNoteList();
+    });
+}
+
+function renameNote(id){
+    const n=data.notes.find(x=>x.id===id);if(!n)return;
+    showInputModal('Rename Note',n.name,newName=>{
+        if(!newName)return;
+        n.name=newName;n.updatedAt=Date.now();saveData();renderNoteList();
+    });
+}
+
+function deleteNote(id){
+    showConfirm("Delete this note permanently?",()=>{
+        data.notes=data.notes.filter(x=>x.id!==id);
+        saveData();renderNoteList();
+    });
+}
+
+function renderNoteList(){
+    const list=document.getElementById('note-list');
+    if(!data.notes.length){
+        list.innerHTML='<div style="color:#555;text-align:center;padding:30px 0;">No notes yet.<br>Tap + to create one.</div>';return;
+    }
+    const sorted=[...data.notes].sort((a,b)=>b.updatedAt-a.updatedAt);
+    list.innerHTML=sorted.map(n=>{
+        // Strip HTML tags just for the preview snippet shown in the list
+        const plain=n.content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+        const preview=plain.slice(0,60)||'Empty';
+        const d=new Date(n.updatedAt);
+        const dateStr=d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        return`<div class="note-folder-item" onclick="openNote(${n.id})">
+            <div class="note-folder-left">
+                <div class="note-folder-name">${escHtml(n.name)}</div>
+                <div class="note-folder-preview">${escHtml(preview)}</div>
+                <div style="font-size:11px;color:#444;font-family:'Inter',sans-serif;margin-top:2px;">${dateStr}</div>
+            </div>
+            <div class="note-folder-actions" onclick="event.stopPropagation()">
+                <button class="folder-btn" onclick="renameNote(${n.id})">RENAME</button>
+                <button class="folder-btn" style="color:var(--sys-red);border-color:var(--sys-red);" onclick="deleteNote(${n.id})">DEL</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ── NOTES: opening a note into the editor page ───────────────────
+function openNote(id){
+    const n=data.notes.find(x=>x.id===id);if(!n)return;
+    activeNoteId=id;
+    document.getElementById('note-detail-title').innerText=n.name;
+
+    const editor=document.getElementById('note-editor');
+    editor.innerHTML=n.content||'';   // restore saved HTML (text + font sizes + tasks)
+
+    // Reset "current typing size" to Medium each time a note is opened
+    noteFontSize=14;
+    updateFontSizeBtns();
+
+    updateNoteCharCount();
+    document.getElementById('note-save-indicator').textContent='';
+    document.getElementById('note-save-indicator').classList.remove('saved');
+    openPage('page-note-detail');
+    setTimeout(()=>editor.focus(),80);
+}
+
+// ── NOTES: autosave (debounced — saves 1.5s after you stop typing) ──
+function onNoteInput(){
+    updateNoteCharCount();
+    clearTimeout(noteSaveTimer);
+    const ind=document.getElementById('note-save-indicator');
+    ind.textContent='editing…';ind.classList.remove('saved');
+    noteSaveTimer=setTimeout(()=>flushNoteSave(),1500);
+}
+
+function flushNoteSave(){
+    if(!activeNoteId)return;
+    clearTimeout(noteSaveTimer);
+    const n=data.notes.find(x=>x.id===activeNoteId);if(!n)return;
+    n.content=document.getElementById('note-editor').innerHTML;  // save HTML, not plain text
+    n.updatedAt=Date.now();
+    saveData();
+    const ind=document.getElementById('note-save-indicator');
+    ind.textContent='Saved';ind.classList.add('saved');
+    setTimeout(()=>{ind.textContent='';ind.classList.remove('saved');},2000);
+}
+
+function saveNoteAndBack(){
+    flushNoteSave();
+    openPage('page-notes');
+}
+
+function updateNoteCharCount(){
+    const editor=document.getElementById('note-editor');
+    const len=editor.innerText.length;   // innerText = visible text only, not the HTML tags
+    document.getElementById('note-char-count').textContent=len.toLocaleString()+' char'+(len!==1?'s':'');
+}
+
+// ── NOTES: FONT SIZE — "current typing size", not whole-note resize ──
+// Pressing S/M/L does NOT touch any text already written. It only
+// remembers the size (noteFontSize) that the NEXT character you type
+// should use. We achieve that by wrapping new input in a <span style="font-size:...">
+// every time the cursor position/size changes — see wrapTypingFontSize().
+function setTypingFontSize(sz){
+    noteFontSize=sz;
+    updateFontSizeBtns();
+    wrapSelectionOrCaretWithFontSize(sz);
+}
+function updateFontSizeBtns(){
+    document.getElementById('fs-small').classList.toggle('active',noteFontSize===12);
+    document.getElementById('fs-med').classList.toggle('active',noteFontSize===14);
+    document.getElementById('fs-large').classList.toggle('active',noteFontSize===17);
+}
+
+// Inserts an empty <span style="font-size:Npx"> at the caret (or wraps a
+// selection) so that whatever is typed/pasted next inherits that size.
+// This is the core trick that makes "only new text resizes" possible.
+function wrapSelectionOrCaretWithFontSize(px){
+    const editor=document.getElementById('note-editor');
+    editor.focus();
+    const sel=window.getSelection();
+    if(!sel || sel.rangeCount===0) return;
+    const range=sel.getRangeAt(0);
+
+    if(range.collapsed){
+        // No text selected: just drop a zero-width marker span at the caret.
+        // Typing will land inside this span and inherit its font-size.
+        const span=document.createElement('span');
+        span.style.fontSize=px+'px';
+        span.appendChild(document.createTextNode('\u200B')); // zero-width space keeps the span "alive"
+        range.insertNode(span);
+        // place caret inside the span, after the zero-width space
+        const newRange=document.createRange();
+        newRange.setStart(span.firstChild,1);
+        newRange.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(newRange);
+    } else {
+        // Text IS selected: wrap just that selection in the new size
+        // (handy if user wants to resize a phrase they already typed).
+        const span=document.createElement('span');
+        span.style.fontSize=px+'px';
+        range.surroundContents(span);
+        sel.removeAllRanges();
+    }
+    onNoteInput();
+}
+
+// ── NOTES: toolbar inserts — bullet / checkbox text / real task item ──
+function insertAtCaret(node){
+    const editor=document.getElementById('note-editor');
+    editor.focus();
+    const sel=window.getSelection();
+    if(!sel || sel.rangeCount===0){ editor.appendChild(node); onNoteInput(); return; }
+    const range=sel.getRangeAt(0);
+    range.deleteContents();
+    range.insertNode(node);
+    // move caret to just after the inserted node
+    range.setStartAfter(node);
+    range.setEndAfter(node);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    onNoteInput();
+}
+
+function insertBullet(){
+    insertAtCaret(document.createTextNode('• '));
+}
+function insertTickText(){
+    // plain text "✓ " — NOT clickable, just a visual marker (different from the real +Task checkbox)
+    insertAtCaret(document.createTextNode('✓ '));
+}
+
+// "+ Task" button: inserts a REAL clickable checkbox line.
+// Structure: <div class="note-task-item"><span class="note-task-check">✓</span><span class="note-task-text" contenteditable>...</span></div>
+// buildTaskItemNode() is the reusable builder — used both by the toolbar
+// button AND by handleNoteKeydown (pressing Enter inside a task makes a new one).
+function buildTaskItemNode(placeholderText){
+    const wrapper=document.createElement('div');
+    wrapper.className='note-task-item';
+    wrapper.contentEditable='false';     // the wrapper itself isn't directly editable...
+
+    const check=document.createElement('span');
+    check.className='note-task-check';
+    check.onclick=toggleTaskCheckbox;    // handled via onclick set directly (also caught by handleNoteClick as backup)
+
+    const text=document.createElement('span');
+    text.className='note-task-text';
+    text.contentEditable='true';         // ...but the text span inside IS, so you can type the task
+    text.innerText=placeholderText;
+
+    wrapper.appendChild(check);
+    wrapper.appendChild(text);
+    return wrapper;
+}
+
+function selectAllTextInside(el){
+    const range=document.createRange();
+    range.selectNodeContents(el);
+    const sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+}
+
+function placeCaretAtStart(el){
+    const range=document.createRange();
+    range.selectNodeContents(el);
+    range.collapse(true); // true = collapse to the start
+    const sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+}
+
+function insertTaskItem(){
+    const wrapper=buildTaskItemNode('New task');
+    insertAtCaret(wrapper);
+    // select "New task" placeholder so typing immediately overwrites it
+    selectAllTextInside(wrapper.querySelector('.note-task-text'));
+}
+
+// Clicking a task's checkbox toggles its done/undone state (strikethrough).
+// Bound two ways: directly via check.onclick above (for checkboxes made from
+// now on), and via handleNoteClick below (a safety net that also catches
+// checkboxes restored from saved HTML, where the inline onclick isn't re-attached).
+function toggleTaskCheckbox(e){
+    const check=e.target.closest('.note-task-check');
+    if(!check) return;
+    const item=check.closest('.note-task-item');
+    if(!item) return;
+    item.classList.toggle('task-done');
+    check.innerText = item.classList.contains('task-done') ? '✓' : '';
+    onNoteInput();
+}
+function handleNoteClick(e){
+    if(e.target.closest('.note-task-check')) toggleTaskCheckbox(e);
+}
+
+// ── NOTES: keyboard handling (auto-continue bullets, Tab = indent, Enter-in-task = new task) ──
+function handleNoteKeydown(e){
+    // Tab inserts 2 spaces instead of moving focus out of the editor
+    if(e.key==='Tab'){
+        e.preventDefault();
+        insertAtCaret(document.createTextNode('  '));
+        return;
+    }
+
+    if(e.key==='Enter'){
+        const sel=window.getSelection();
+        if(!sel || sel.rangeCount===0) return;
+
+        // Is the caret currently inside a task's text span (.note-task-text)?
+        // If so: Enter should NOT just add a line break inside that task —
+        // it should finish this task and open a brand-new task right after it.
+        const anchorEl = sel.anchorNode.nodeType===Node.TEXT_NODE ? sel.anchorNode.parentElement : sel.anchorNode;
+        const taskTextEl = anchorEl ? anchorEl.closest('.note-task-text') : null;
+
+        if(taskTextEl){
+            e.preventDefault();
+            const taskItem = taskTextEl.closest('.note-task-item');
+            const newTask  = buildTaskItemNode('');  // empty — ready to type immediately
+            // insert the new task directly after the current one
+            taskItem.insertAdjacentElement('afterend', newTask);
+            placeCaretAtStart(newTask.querySelector('.note-task-text'));
+            onNoteInput();
+            return;
+        }
+
+        // Otherwise: on Enter after a "• " bullet line, auto-continue the bullet.
+        const node=sel.anchorNode;
+        const text = node && node.nodeType===Node.TEXT_NODE ? node.textContent : '';
+        const caretPos = sel.anchorOffset;
+        const lineStart = text.lastIndexOf('\n', caretPos-1)+1;
+        const currentLine = text.slice(lineStart, caretPos);
+        if(/^\s*•\s/.test(currentLine)){
+            e.preventDefault();
+            insertAtCaret(document.createTextNode('\n• '));
+        }
+        // otherwise let the browser handle Enter normally inside contenteditable
+    }
+}
+
+// ════════════════════════════════════════════════════════════════
+//  CALCULATORS  —  FEATURE BLOCK
+//  Lets you create multiple named "folders" (e.g. a person's name),
+//  each with its own running +/- balance and a transaction log.
+//  Storage: data.folders[] = [{id, name, transactions:[{id,amount,ts}]}]
+// ════════════════════════════════════════════════════════════════
+function promptNewFolder(){showInputModal('New Calculator Name','',name=>{if(!name)return;data.folders.push({id:Date.now(),name,transactions:[]});saveData();renderFolderList();});}
+function renameFolder(id){const f=data.folders.find(x=>x.id===id);if(!f)return;showInputModal('Rename',f.name,n=>{if(!n)return;f.name=n;saveData();renderFolderList();});}
+function deleteFolder(id){showConfirm("Delete this calculator and all its data?",()=>{data.folders=data.folders.filter(x=>x.id!==id);saveData();renderFolderList();});}
+function openFolder(id){activeFolderId=id;const f=data.folders.find(x=>x.id===id);if(!f)return;document.getElementById('detail-title').innerText=f.name;document.getElementById('calc-amount').value='';renderDetail();openPage('page-calc-detail');}
+function addTx(sign){const val=parseFloat(document.getElementById('calc-amount').value);if(isNaN(val)||val<=0)return;const f=data.folders.find(x=>x.id===activeFolderId);if(!f)return;f.transactions.unshift({id:Date.now(),amount:sign*val,ts:Date.now()});document.getElementById('calc-amount').value='';saveData();renderDetail();}
+function deleteTx(txId){const f=data.folders.find(x=>x.id===activeFolderId);if(!f)return;f.transactions=f.transactions.filter(t=>t.id!==txId);saveData();renderDetail();}
+function renderDetail(){
+    const f=data.folders.find(x=>x.id===activeFolderId);if(!f)return;
+    const balance=f.transactions.reduce((s,t)=>s+t.amount,0);
+    const balEl=document.getElementById('detail-balance');
+    balEl.innerText=(balance>=0?'+':'')+balance.toFixed(2);
+    balEl.className='calc-balance-amount '+(balance>0?'pos':balance<0?'neg':'zero');
+    const list=document.getElementById('tx-list');
+    if(!f.transactions.length){list.innerHTML='<div style="color:#555;text-align:center;padding:20px 0;">No transactions yet.</div>';return;}
+    list.innerHTML=f.transactions.map(t=>{
+        const d=new Date(t.ts),ts=d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        return`<div class="tx-item"><div><div class="tx-amount ${t.amount>0?'pos':'neg'}">${t.amount>0?'+':''}${t.amount.toFixed(2)}</div><div class="tx-time">${ts}</div></div><button class="tx-del" onclick="deleteTx(${t.id})">✕</button></div>`;
+    }).join('');
+}
+function renderFolderList(){
+    const list=document.getElementById('folder-list');
+    if(!data.folders.length){list.innerHTML='<div style="color:#555;text-align:center;padding:30px 0;">No calculators yet.<br>Tap + to create one.</div>';return;}
+    list.innerHTML=data.folders.map(f=>{
+        const bal=f.transactions.reduce((s,t)=>s+t.amount,0);
+        const cls=bal>0?'pos':bal<0?'neg':'zero',balStr=(bal>=0?'+':'')+bal.toFixed(2);
+        return`<div class="folder-item" onclick="openFolder(${f.id})">
+            <div class="folder-name">${escHtml(f.name)}</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="folder-balance ${cls}">${balStr}</span>
+                <div class="folder-actions" onclick="event.stopPropagation()">
+                    <button class="folder-btn" onclick="renameFolder(${f.id})">RENAME</button>
+                    <button class="folder-btn" style="color:var(--sys-red);border-color:var(--sys-red);" onclick="deleteFolder(${f.id})">DELETE</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+//  MODALS  —  FEATURE BLOCK
+//  3 reusable popups used by every other feature block above:
+//  showModal = info/penalty popup, showConfirm = yes/no popup,
+//  showInputModal = text-entry popup (used for naming notes/folders).
+// ════════════════════════════════════════════════════════════════
 function showModal(text,isPenalty=false){document.getElementById('modal-text').innerText=text;const m=document.getElementById('sys-modal');m.classList.toggle('penalty',isPenalty);m.style.display='flex';}
 function closeModal(){document.getElementById('sys-modal').style.display='none';}
-@@ -770,7 +1119,6 @@ <h1>System</h1>
+function showConfirm(text,onYes){document.getElementById('confirm-text').innerText=text;document.getElementById('confirm-yes-btn').onclick=()=>{closeConfirm();onYes();};document.getElementById('confirm-modal').style.display='flex';}
+function closeConfirm(){document.getElementById('confirm-modal').style.display='none';}
 let _inputCb=null;
 function showInputModal(title,defaultVal,cb){_inputCb=cb;document.getElementById('input-modal-title').innerText=title;const field=document.getElementById('input-modal-field');field.value=defaultVal||'';document.getElementById('input-modal').style.display='flex';setTimeout(()=>field.focus(),50);document.getElementById('input-modal-ok').onclick=()=>{const v=field.value.trim();closeInputModal();if(_inputCb){_inputCb(v);_inputCb=null;}};field.onkeydown=e=>{if(e.key==='Enter')document.getElementById('input-modal-ok').click();};}
 function closeInputModal(){document.getElementById('input-modal').style.display='none';}
 
 function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
+// ════════════════════════════════════════════════════════════════
+//  EXPORT / IMPORT  —  FEATURE BLOCK
+//  Dumps the entire `data` object (player, routines, folders, notes,
+//  theme — everything) to a downloadable .json file, and can read
+//  that file back in to restore it all on a different device.
+// ════════════════════════════════════════════════════════════════
+function exportAllData(){
+    // make sure any open note is flushed before exporting
+    if(document.getElementById('page-note-detail').classList.contains('active')) flushNoteSave();
+    saveData(); // ensure latest state is in `data` and persisted
+
+    const payload={
+        app:'soloLifeRpg',
+        exportedAt:new Date().toISOString(),
+        version:4,
+        data:data
+    };
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    const stamp=new Date().toISOString().slice(0,10);
+    a.href=url;
+    a.download=`system-backup-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    showModal("Backup exported!\n\nSave this file somewhere safe (Google Drive, email to yourself, etc).\nOn your new phone, open this app and use Import Data.",false);
+}
+
+function importAllData(event){
+    const file=event.target.files && event.target.files[0];
+    if(!file) return;
+
+    const reader=new FileReader();
+    reader.onload=e=>{
+        let parsed;
+        try{ parsed=JSON.parse(e.target.result); }
+        catch(err){ showModal("Import failed.\n\nThat file isn't valid backup data.",true); event.target.value=''; return; }
+
+        // Accept either the full {app, data:{...}} wrapper, or a raw data object
+        const incoming = (parsed && parsed.data && parsed.app==='soloLifeRpg') ? parsed.data : parsed;
+
+        if(!incoming || typeof incoming!=='object' || !incoming.player){
+            showModal("Import failed.\n\nThat file doesn't look like a System backup.",true);
+            event.target.value='';
+            return;
+        }
+
+        showConfirm("Import this backup?\n\nThis will REPLACE all current data on this device — progress, routines, calculators and notes. This cannot be undone.",()=>{
+            // Normalize/merge with defaults so missing fields don't break the app
+            data = {
+                player:    incoming.player    || {level:1,xp:0,stats:{str:10,int:10,hlt:10,dis:10,'$':10,cha:10}},
+                rival:     incoming.rival     || {level:1,xp:0},
+                quests:    incoming.quests    || [],
+                routines:  incoming.routines  || [],
+                folders:   incoming.folders   || [],
+                notes:     incoming.notes     || [],
+                theme:     incoming.theme     || {accentIdx:0,bgIdx:0},
+                lastLogin: incoming.lastLogin || Date.now()
+            };
+            // same migrations as init(), in case the backup is from an older version
+            if(!data.player.stats) data.player.stats={str:10,int:10,hlt:10,dis:10,'$':10,cha:10};
+            if(data.player.stats.sta!==undefined){data.player.stats['$']=data.player.stats.sta;delete data.player.stats.sta;}
+            if(data.player.stats.vit!==undefined){data.player.stats.hlt=data.player.stats.vit;delete data.player.stats.vit;}
+            data.routines.forEach(r=>{if(r.stat==='sta')r.stat='$';if(r.stat==='vit')r.stat='hlt';if(r.order===undefined)r.order=0;});
+
+            saveData();
+            applyTheme();
+            buildSettingsPage();
+            switchDay(new Date().getDay());
+            updateUI();
+            renderAll();
+
+            event.target.value='';
+            showModal("Import complete!\n\nYour data has been restored on this device.",false);
+        });
+        // if user cancels the confirm, still clear the file input
+        setTimeout(()=>{ if(document.getElementById('confirm-modal').style.display!=='flex') event.target.value=''; },50);
+    };
+    reader.onerror=()=>{ showModal("Import failed.\n\nCouldn't read that file.",true); event.target.value=''; };
+    reader.readAsText(file);
+}
+
 init();
- </script>
+</script>
 </body>
 </html>
